@@ -48,8 +48,14 @@ test.describe('portfolio quality gates', () => {
     const context = await browser.newContext({ reducedMotion: 'reduce' });
     const page = await context.newPage();
     await page.goto('/');
-    const animated = await page.locator('.hero, .hero-glow, .lab-orbit, .poster').evaluateAll(els => els.map(el => getComputedStyle(el).animationDuration));
-    expect(animated.every(value => value === '0.01ms' || value === '0s')).toBeTruthy();
+    const state = await page.evaluate(() => ({
+      media: matchMedia('(prefers-reduced-motion: reduce)').matches,
+      durations: ['.hero-glow', '.lab-orbit', '.hero-scroll span'].map(selector => getComputedStyle(document.querySelector(selector)!).animationDuration),
+      scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
+    }));
+    expect(state.media).toBeTruthy();
+    expect(state.durations.every(value => value === '0.01ms' || value === '0s')).toBeTruthy();
+    expect(state.scrollBehavior).toBe('auto');
     await context.close();
   });
 
