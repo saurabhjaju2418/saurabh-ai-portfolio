@@ -24,10 +24,27 @@ jobs:
         run: npm run build
       - name: Browser smoke test
         run: npm run test:e2e
+      - name: Start production preview
+        run: |
+          npm run preview -- --host 127.0.0.1 > /tmp/portfolio-preview.log 2>&1 &
+          npx wait-on http://127.0.0.1:4173
+      - name: Capture desktop final preview
+        run: npx playwright screenshot --device="Desktop Chrome" --wait-for-timeout=2500 http://127.0.0.1:4173 /tmp/portfolio-desktop.png
+      - name: Capture mobile final preview
+        run: npx playwright screenshot --device="iPhone 13" --wait-for-timeout=2500 http://127.0.0.1:4173 /tmp/portfolio-mobile.png
       - name: Upload local preview artifact
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-preview
           path: dist
+          if-no-files-found: error
+          retention-days: 1
+      - name: Upload final screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-final-screenshots
+          path: |
+            /tmp/portfolio-desktop.png
+            /tmp/portfolio-mobile.png
           if-no-files-found: error
           retention-days: 1
