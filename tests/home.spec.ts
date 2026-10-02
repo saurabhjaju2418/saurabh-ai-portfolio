@@ -1,0 +1,20 @@
+import { expect, test } from '@playwright/test';
+
+test('portfolio loads and primary navigation works', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: /Building intelligent systems/i })).toBeVisible();
+  await expect(page.getByText('Saurabh Jaju', { exact: false }).first()).toBeVisible();
+  await page.getByRole('link', { name: 'AI Lab' }).click();
+  await expect(page.locator('#lab')).toBeVisible();
+  await expect(page.getByRole('button', { name: /Inspect Agent node/i })).toBeVisible();
+  await page.getByRole('button', { name: /Inspect Evaluation node/i }).click();
+  await expect(page.getByText('ACTIVE NODE / EVALUATION')).toBeVisible();
+});
+
+test('reduced motion remains usable', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: /Let's build intelligent systems/i })).toBeVisible();
+  await context.close();
+});
