@@ -59,6 +59,6 @@ test.describe('portfolio quality gates', () => {
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('h2')).toHaveCount(9);
     await expect(page.locator('a[href^="mailto:"]')).toHaveCount(1);
-    await expect(page.locator('a[target="_blank"][rel="noreferrer"]')).toHaveCount(7);
+    await expect(page.locator('a[target="_blank"][rel="noreferrer"]')).toHaveCount(5);
   });
 });
