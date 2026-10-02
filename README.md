@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/animated-header.svg" alt="Saurabh Jaju — AI Engineer" width="100%" />
+<img src="./assets/animated-header.svg" alt="Saurabh Jaju — AI Engineer animated portfolio header" width="100%" />
 
 # Saurabh Jaju
 
@@ -14,6 +14,18 @@
 </div>
 
 ---
+
+## Build Status
+
+**BUILD → TEST → REVIEW → ACCEPT → NEXT PHASE**
+
+| Phase | Status |
+|---|---|
+| 0 — Reference & Discovery | ✅ PASS |
+| 1 — Foundation | ⛔ BLOCKED — production build verification pending |
+| 2–16 | ⏳ Pending gated completion |
+
+See [`docs/PHASE-GATES.md`](./docs/PHASE-GATES.md) for the live gate record.
 
 ## About
 
@@ -29,15 +41,11 @@ This repository contains the portfolio website being built to demonstrate that e
 - **Developer Productivity:** AI-assisted development, repository automation and engineering tooling
 - **Enterprise Engineering:** Aviation systems, API modernization and integration
 
-## Portfolio Build
+## Reference Direction
 
-The portfolio follows a gated delivery model:
+The supplied visual reference has been reviewed and documented in [`docs/PHASE-00-REFERENCE.md`](./docs/PHASE-00-REFERENCE.md). The portfolio uses the reference as inspiration for cinematic pacing, luminous flow, editorial typography and technical storytelling while maintaining an original visual system and implementation.
 
-**BUILD → TEST → REVIEW → ACCEPT → NEXT PHASE**
-
-Each phase has explicit acceptance criteria. A phase is not considered complete merely because its code exists.
-
-### Planned experience
+## Planned Experience
 
 1. Reference & Discovery
 2. Foundation
@@ -62,10 +70,10 @@ Each phase has explicit acceptance criteria. A phase is not considered complete 
 - **XSD → Java → JSON Schema automation** — developer tooling for automating schema and class generation.
 - **AI / developer automation** — AI-assisted engineering workflows and repository tooling.
 - **WASOLA / API modernization** — enterprise API and integration engineering in an aviation environment.
-- **Jarvis** — intelligent assistant experimentation.
-- **WhatsApp Business Assistant** — conversational automation experimentation.
+- **Jarvis** — intelligent assistant experimentation where sufficient project information is available.
+- **WhatsApp Business Assistant** — conversational automation experimentation where sufficient project information is available.
 
-Project details will only be presented where the underlying information is available; no invented metrics or achievements are used.
+No invented metrics, credentials or achievements are intentionally introduced.
 
 ## Technology Direction
 
