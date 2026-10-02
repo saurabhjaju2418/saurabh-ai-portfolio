@@ -8,10 +8,10 @@ test('portfolio starts and navigation is usable', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('h1')).toContainText('intelligent systems');
   await expect(page.getByRole('navigation')).toBeVisible();
-  await expect(page.getByRole('link', { name: 'About' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Lab' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Work' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Experience' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Contact' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'About', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'AI Lab', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Work', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Experience', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Contact', exact: true })).toBeVisible();
   expect(consoleErrors).toEqual([]);
 });
