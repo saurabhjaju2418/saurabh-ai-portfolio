@@ -88,17 +88,17 @@ The targeted CI check verified all three build-log entries and the lack of contr
 
 Implemented: restrained personal/travel visual treatment designed not to overpower the professional narrative. Final photographic assets can be added later without architectural changes.
 
-CI run `37452252330` verified the three original CSS poster panels. Technical debt: user-supplied personal photography has not been provided; current abstract panels remain an intentional lightweight treatment.
+CI run `37452871396` verified the three original CSS poster panels. Technical debt: user-supplied personal photography has not been provided; current abstract panels remain an intentional lightweight treatment.
 
 ## Phase 11 — Contact / Final Scene
 **STATUS: PASS — contact destinations verified in CI**
 
 Implemented: final CTA, working GitHub URL, verified LinkedIn profile URL and email link. Production/domain URL is intentionally not claimed until a domain is selected.
 
-CI run `37452252330` verified the GitHub, LinkedIn, and email destinations in the browser.
+CI run `37452871396` verified the GitHub, LinkedIn, and email destinations in the browser.
 
 ## Phase 12 — Responsive + Accessibility
-**STATUS: BLOCKED — browser matrix required**
+**STATUS: BLOCKED — expanded viewport/accessibility matrix awaiting CI**
 
 Target matrix is defined for 1440, 1280, 1024, 768, 390 and 360px. Keyboard focus, semantic HTML, touch behavior, contrast and reduced-motion verification require browser execution.
 
