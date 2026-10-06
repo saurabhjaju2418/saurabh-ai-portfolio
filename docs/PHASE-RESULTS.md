@@ -40,14 +40,14 @@ Implemented: Java → Microservices → APIs → Cloud → DevOps → Automation
 The timeline uses viewport entry with observer cleanup and reduced-motion-safe staggering. TypeScript passed locally and the targeted browser check passed in PR CI run `37447547099` for revision `7b8b5abc11d6754953921ad389056cb70ea17702`.
 
 ## Phase 4 — AI Engineering Lab
-**STATUS: BLOCKED — Phase 4 targeted verification pending**
+**STATUS: PASS — CI interaction and preview verification**
 
 Implemented: User → Agent → Planner → LLM → Tools → Execution → Evaluation → Result flow, interactive nodes, animated data flow and mobile wrapping fallback. The Tools node reveals labeled integration categories and the active-node description is announced as a live status. CI verification of these details is pending.
 
-Browser/performance verification remains required.
+The Phase 4 targeted browser check passed in GitHub Actions run `37449255614` for branch revision `d258a0444d5837ca12e0d3aded4358f1d54bb323`. Production build, browser smoke/quality checks, and desktop/mobile preview capture passed. Local profiling remains part of the dedicated Phase 13 gate.
 
 ## Phase 5 — AI Capabilities
-**STATUS: BLOCKED — Phase 3 gate pending**
+**STATUS: BLOCKED — Phase 5 acceptance review pending**
 
 Implemented: GenAI, LLM applications, Agentic AI, RAG, AI automation, AI developer tooling, Enterprise AI, evaluation and Cloud AI. Copy distinguishes engineering work from broader capability areas.
 
