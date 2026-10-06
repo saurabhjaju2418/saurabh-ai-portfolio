@@ -33,7 +33,7 @@
 | 9 — GitHub / Build Log | ✅ PASS — activity claims checked in CI |
 | 10 — Personal / Photography | ✅ PASS — original visual panels checked; photos remain optional debt |
 | 11 — Contact / Final Scene | ✅ PASS — contact links checked in CI |
-| 12 — Responsive + Accessibility | ⏳ BLOCKED — full viewport/accessibility review pending |
+| 12 — Responsive + Accessibility | ⏳ BLOCKED — viewport checks pass; contrast/visual review pending |
 | 13–16 | ⏳ Blocked until the current phase gate passes |
 
 See [`docs/PHASE-GATES.md`](./docs/PHASE-GATES.md) for the live gate record.
