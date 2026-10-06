@@ -70,12 +70,14 @@ Metrics are intentionally not invented.
 CI run `37451283715` passed the targeted project-title, repository-link, and no-fabricated-metrics check, in addition to production build and desktop/mobile capture.
 
 ## Phase 8 — Experience
-**STATUS: BLOCKED — Phase 8 experience verification pending**
+**STATUS: PASS — experience narrative verified in CI**
 
 Implemented as a trajectory rather than copied résumé bullets: current AI-engineering direction, senior software engineering foundation and Cloud/DevOps foundation.
 
+The targeted check verified the three experience layers and claim boundaries in CI run `37451807312`, alongside production build and responsive preview capture.
+
 ## Phase 9 — GitHub / Build Log
-**STATUS: BLOCKED — Phase 3 gate pending**
+**STATUS: BLOCKED — Phase 9 build-log verification pending**
 
 Implemented: AI experiments, developer automation and this portfolio build log. No fake contribution graph or fabricated repository activity is shown.
 
