@@ -19,67 +19,67 @@ This document records the current execution state. A phase is only marked PASS w
 **Acceptance:** 10 / 10 passed.
 
 ## Phase 1 — Foundation
-**STATUS: BLOCKED — CI verification required**
+**STATUS: PASS — GitHub Actions verification**
 
 Implemented: React + TypeScript + Vite shell, routing-by-anchor navigation, responsive containers, typography/design tokens, reusable section/navigation components, no visible lorem ipsum.
 
-The previous CI run reached the production-build step but failed on unavailable `Github` / `Linkedin` Lucide exports. Those imports have now been removed. A new CI run is required before PASS can be recorded.
+The GitHub Actions run for `94cb9b0a995b66aa6590bebcea0ae7e47023dd94` passed dependency installation, production build, browser smoke tests, preview startup, and 1440px desktop / 390px mobile preview capture. The later deployment job failed separately. Local Vite/Playwright invocations are blocked by Windows sandbox `spawn EPERM`; CI provides the production-build and browser evidence for this revision.
 
 ## Phase 2 — Cinematic Hero
-**STATUS: BLOCKED — Phase 1 gate pending**
+**STATUS: PASS — CI smoke, accessibility and responsive checks**
 
 Implemented: immediate `SAURABH JAJU · AI ENGINEER` positioning, oversized typography, ambient motion, scroll affordance, responsive layout and reduced-motion CSS strategy.
 
-Browser verification remains required.
+The latest green CI build job passed the smoke and responsive quality suite, including the supported viewport matrix and reduced-motion checks. Desktop and mobile preview capture also completed.
 
 ## Phase 3 — About + Engineering Evolution
-**STATUS: BLOCKED — Phase 1 gate pending**
+**STATUS: BLOCKED — targeted scroll verification pending**
 
-Implemented: Java → Microservices → APIs → Cloud → DevOps → Automation → GenAI → Agentic AI → AI Engineering timeline, concise narrative and non-invented positioning.
+Implemented: Java → Microservices → APIs → Cloud → DevOps → Automation → GenAI → Agentic AI → AI Engineering timeline, concise narrative and non-invented positioning. Review found the timeline highlight was incorrectly coupled to the AI Lab selection. It now reveals on viewport entry with a reduced-motion-safe stagger.
 
-Browser verification remains required.
+TypeScript passes locally after the fix. A targeted browser check was added; this phase remains blocked until that check passes in CI. Local browser execution is restricted by Windows sandbox `spawn EPERM`.
 
 ## Phase 4 — AI Engineering Lab
-**STATUS: BLOCKED — Phase 1 gate pending**
+**STATUS: BLOCKED — Phase 3 gate pending**
 
 Implemented: User → Agent → Planner → LLM → Tools → Execution → Evaluation → Result flow, interactive nodes, animated data flow and mobile wrapping fallback.
 
 Browser/performance verification remains required.
 
 ## Phase 5 — AI Capabilities
-**STATUS: BLOCKED — Phase 1 gate pending**
+**STATUS: BLOCKED — Phase 3 gate pending**
 
 Implemented: GenAI, LLM applications, Agentic AI, RAG, AI automation, AI developer tooling, Enterprise AI, evaluation and Cloud AI. Copy distinguishes engineering work from broader capability areas.
 
 ## Phase 6 — Tech Stack
-**STATUS: BLOCKED — Phase 1 gate pending**
+**STATUS: BLOCKED — Phase 3 gate pending**
 
 Implemented: logical Software Engineering, Cloud/DevOps, Data, AI Engineering and Developer AI groups; no undifferentiated logo wall.
 
 ## Phase 7 — Project Case Studies
-**STATUS: BLOCKED — Phase 1 gate pending**
+**STATUS: BLOCKED — Phase 3 gate pending**
 
 Implemented: XSD → Java → JSON Schema automation, AI/developer automation, WASOLA/API modernization, Jarvis and WhatsApp Business Assistant. Repository links were added where the repository is available and appropriate.
 
 Metrics are intentionally not invented.
 
 ## Phase 8 — Experience
-**STATUS: BLOCKED — Phase 1 gate pending**
+**STATUS: BLOCKED — Phase 3 gate pending**
 
 Implemented as a trajectory rather than copied résumé bullets: current AI-engineering direction, senior software engineering foundation and Cloud/DevOps foundation.
 
 ## Phase 9 — GitHub / Build Log
-**STATUS: BLOCKED — Phase 1 gate pending**
+**STATUS: BLOCKED — Phase 3 gate pending**
 
 Implemented: AI experiments, developer automation and this portfolio build log. No fake contribution graph or fabricated repository activity is shown.
 
 ## Phase 10 — Personal / Photography
-**STATUS: BLOCKED — Phase 1 gate pending**
+**STATUS: BLOCKED — Phase 3 gate pending**
 
 Implemented: restrained personal/travel visual treatment designed not to overpower the professional narrative. Final photographic assets can be added later without architectural changes.
 
 ## Phase 11 — Contact / Final Scene
-**STATUS: BLOCKED — Phase 1 gate pending**
+**STATUS: BLOCKED — Phase 3 gate pending**
 
 Implemented: final CTA, working GitHub URL, verified LinkedIn profile URL and email link. Production/domain URL is intentionally not claimed until a domain is selected.
 
@@ -117,3 +117,4 @@ The implementation is substantially built, but the release is not declared compl
 ## Latest Known CI Issue
 
 The previous production build failed because `lucide-react` did not export `Github` and `Linkedin`. The latest source removes those unavailable imports and uses accessible text labels instead. The next GitHub Actions run is the verification gate for the fix.
+
