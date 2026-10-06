@@ -22,7 +22,7 @@ A phase is accepted only when its acceptance criteria pass. Known critical defec
 | 9 — GitHub / Build Log | PASS | CI run `37452252330` verified the three build-log entries and checked for fabricated contribution-graph artwork; production build and previews passed. |
 | 10 — Personal / Photography | PASS | CI run `37452871396` verified the three original visual panels. Personal photography is optional technical debt; no supplied personal photos are in the repo. |
 | 11 — Contact / Final Scene | PASS | CI run `37452871396` verified the GitHub, LinkedIn and email link destinations. |
-| 12 — Responsive + Accessibility | BLOCKED | Expanded viewport, keyboard focus and touch-target matrix is pending CI; semantic, contrast and reduced-motion criteria still need review. |
+| 12 — Responsive + Accessibility | BLOCKED | CI run `37453474534` passed six viewport widths, overflow checks, 44px touch targets, keyboard focus, reduced-motion smoke checks and desktop/mobile captures. Text contrast and visual accessibility review remain open because screenshots could not be inspected on this host. |
 
 ## Phase 1 verification note
 
