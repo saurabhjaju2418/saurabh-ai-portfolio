@@ -86,9 +86,9 @@ The targeted CI check verified all three build-log entries and the lack of contr
 ## Phase 10 — Personal / Photography
 **STATUS: PASS — personal visual panels verified in CI**
 
-Implemented: restrained personal/travel visual treatment designed not to overpower the professional narrative. Final photographic assets can be added later without architectural changes.
+Implemented: restrained personal/travel visual treatment using the portrait from the existing `saurabh-jaju-3d-portfolio` repository, copied into this project's own `public/assets` directory. The source repository remains unchanged.
 
-CI run `37452871396` verified the three original CSS poster panels. Technical debt: user-supplied personal photography has not been provided; current abstract panels remain an intentional lightweight treatment.
+The earlier CI run verified three poster panels. The portrait addition now has a targeted browser assertion for image path and accessible alt text; final acceptance awaits a fresh green CI run.
 
 ## Phase 11 — Contact / Final Scene
 **STATUS: PASS — contact destinations verified in CI**
