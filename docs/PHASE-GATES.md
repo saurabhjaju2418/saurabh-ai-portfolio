@@ -15,6 +15,8 @@ A phase is accepted only when its acceptance criteria pass. Known critical defec
 | 2 — Cinematic Hero | PASS | CI passed the hero/navigation/reduced-motion checks; the run captured 1440px desktop and 390px mobile previews. |
 | 3 — About + Engineering Evolution | PASS | Scroll-triggered reveal and targeted browser test passed in PR CI run `37447547099` for revision `7b8b5abc11d6754953921ad389056cb70ea17702`. |
 | 4 — AI Engineering Lab | PASS | Interactive tool categories, live status and touch target changes passed CI browser checks and desktop/mobile preview capture in run `37449255614` at `d258a0444d5837ca12e0d3aded4358f1d54bb323`. |
+| 5 — AI Capabilities | PASS | CI run `37450273454` passed a targeted check for all eight capability areas and representative descriptions, plus production build and desktop/mobile capture. |
+| 6 — Tech Stack | BLOCKED | Technology groups are implemented; targeted category/content verification is pending. |
 | 5 — AI Capabilities | BLOCKED | Implemented sections are awaiting criterion-by-criterion review. |
 
 ## Phase 1 verification note
