@@ -26,8 +26,9 @@
 | 2 — Cinematic Hero | ✅ PASS — responsive and reduced-motion checks passed |
 | 3 — Engineering Evolution | ✅ PASS — targeted scroll check passed in CI |
 | 4 — AI Engineering Lab | ✅ PASS — tool interaction checks passed in CI |
-| 5 — AI Capabilities | ⏳ BLOCKED — acceptance review pending |
-| 6–16 | ⏳ Blocked until the current phase gate passes |
+| 5 — AI Capabilities | ✅ PASS — all eight areas verified in CI |
+| 6 — Tech Stack | ⏳ BLOCKED — grouped stack review pending |
+| 7–16 | ⏳ Blocked until the current phase gate passes |
 
 See [`docs/PHASE-GATES.md`](./docs/PHASE-GATES.md) for the live gate record.
 
