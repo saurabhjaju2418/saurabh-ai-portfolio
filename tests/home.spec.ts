@@ -29,3 +29,13 @@ test('AI Lab explains tool integration categories when selected', async ({ page 
   }
 });
 
+test('AI capabilities present the full practical engineering surface area', async ({ page }) => {
+  await page.goto('/');
+  const section = page.locator('#capabilities');
+  for (const capability of ['GenAI', 'Agentic AI', 'RAG', 'AI Automation', 'AI Developer Tooling', 'Enterprise AI', 'Evaluation', 'Cloud AI']) {
+    await expect(section.getByRole('heading', { name: capability, exact: true })).toBeVisible();
+  }
+  await expect(section.getByText(/production-minded AI systems/i)).toBeVisible();
+  await expect(section.getByText(/quality gates/i)).toBeVisible();
+});
+
