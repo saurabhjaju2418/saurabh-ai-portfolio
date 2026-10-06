@@ -99,3 +99,20 @@ test('contact links use the established professional destinations', async ({ pag
   await expect(section.getByRole('link', { name: /Email/ })).toHaveAttribute('href', 'mailto:saurabhjaju2418@gmail.com');
 });
 
+test('responsive layout and AI Lab touch targets pass the viewport matrix', async ({ page }) => {
+  for (const width of [360, 390, 768, 1024, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const dimensions = await page.evaluate(() => ({ document: document.documentElement.scrollWidth, viewport: window.innerWidth }));
+    expect(dimensions.document, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewport);
+    const tools = page.getByRole('button', { name: /Inspect Tools node/i });
+    const box = await tools.boundingBox();
+    expect(box?.height, `touch target height at ${width}px`).toBeGreaterThanOrEqual(44);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const menu = page.getByRole('button', { name: 'Open navigation' });
+  await menu.focus();
+  await expect(menu).toBeFocused();
+});
+
