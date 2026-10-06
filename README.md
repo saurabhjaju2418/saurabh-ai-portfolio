@@ -31,7 +31,7 @@
 | 7 — Project Case Studies | ✅ PASS — project evidence checked in CI |
 | 8 — Experience | ✅ PASS — trajectory and claim boundaries checked in CI |
 | 9 — GitHub / Build Log | ✅ PASS — activity claims checked in CI |
-| 10 — Personal / Photography | ⏳ BLOCKED — existing portfolio portrait added; CI check pending |
+| 10 — Personal / Photography | ✅ PASS — portrait reused from existing portfolio; source repo unchanged |
 | 11 — Contact / Final Scene | ✅ PASS — contact links checked in CI |
 | 12 — Responsive + Accessibility | ⏳ BLOCKED — viewport checks pass; contrast/visual review pending |
 | 13–16 | ⏳ Blocked until the current phase gate passes |

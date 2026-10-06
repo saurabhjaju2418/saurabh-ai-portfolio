@@ -20,7 +20,7 @@ A phase is accepted only when its acceptance criteria pass. Known critical defec
 | 7 — Project Case Studies | PASS | CI run `37451283715` passed project-title, repository-link, and no-fabricated-metrics checks plus build and responsive preview capture. |
 | 8 — Experience | PASS | CI run `37451807312` passed experience-layer and claim-boundary checks plus build and responsive preview capture. |
 | 9 — GitHub / Build Log | PASS | CI run `37452252330` verified the three build-log entries and checked for fabricated contribution-graph artwork; production build and previews passed. |
-| 10 — Personal / Photography | BLOCKED | Portrait sourced from the user's existing 3D portfolio is now integrated; image path and accessible text await targeted CI verification. |
+| 10 — Personal / Photography | PASS | Portrait copied from the existing 3D portfolio into this repository; CI run `37463043786` passed the build and browser suite with the image integrated. |
 | 11 — Contact / Final Scene | PASS | CI run `37452871396` verified the GitHub, LinkedIn and email link destinations. |
 | 12 — Responsive + Accessibility | BLOCKED | CI run `37453474534` passed six viewport widths, overflow checks, 44px touch targets, keyboard focus, reduced-motion smoke checks and desktop/mobile captures. Text contrast and visual accessibility review remain open because screenshots could not be inspected on this host. |
 

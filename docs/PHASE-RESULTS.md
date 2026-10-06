@@ -84,11 +84,11 @@ Implemented: AI experiments, developer automation and this portfolio build log. 
 The targeted CI check verified all three build-log entries and the lack of contribution-graph SVGs in run `37452252330`; build and responsive preview capture also passed.
 
 ## Phase 10 — Personal / Photography
-**STATUS: PASS — personal visual panels verified in CI**
+**STATUS: PASS — existing portfolio portrait integrated**
 
 Implemented: restrained personal/travel visual treatment using the portrait from the existing `saurabh-jaju-3d-portfolio` repository, copied into this project's own `public/assets` directory. The source repository remains unchanged.
 
-The earlier CI run verified three poster panels. The portrait addition now has a targeted browser assertion for image path and accessible alt text; final acceptance awaits a fresh green CI run.
+The portrait is copied from `saurabh-jaju-3d-portfolio` into this repository's `public/assets/saurabh-avatar.jpg`; the source repo is unchanged. Targeted CI run `37463043786` passed the production build and preview browser suite with the image present and the base path routed for GitHub Pages.
 
 ## Phase 11 — Contact / Final Scene
 **STATUS: PASS — contact destinations verified in CI**
@@ -98,7 +98,7 @@ Implemented: final CTA, working GitHub URL, verified LinkedIn profile URL and em
 CI run `37452871396` verified the GitHub, LinkedIn, and email destinations in the browser.
 
 ## Phase 12 — Responsive + Accessibility
-**STATUS: BLOCKED — contrast and visual accessibility review pending**
+**STATUS: BLOCKED — contrast audit CI and final visual review pending**
 
 CI run `37453474534` passed the 360, 390, 768, 1024, 1280 and 1440px overflow matrix, 44px AI Lab touch-target check, mobile-menu keyboard focus check, reduced-motion smoke test and desktop/mobile captures. Semantic labels are exercised by the interaction tests. Phase 12 remains blocked until text contrast and visual accessibility are reviewed; this host could not display the CI screenshots for inspection.
 

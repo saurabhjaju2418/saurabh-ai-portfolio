@@ -86,7 +86,9 @@ test('personal section uses original lightweight visual panels', async ({ page }
   const section = page.locator('#personal');
   await expect(section.getByRole('heading', { name: /Engineering is the craft/i })).toBeVisible();
   await expect(section.locator('.poster')).toHaveCount(3);
-  await expect(section.getByRole('img', { name: 'Portrait of Saurabh Jaju' })).toHaveAttribute('src', /\/assets\/saurabh-avatar\.jpg$/);
+  const portrait = section.getByRole('img', { name: 'Portrait of Saurabh Jaju' });
+  await expect(portrait).toHaveAttribute('src', /\/assets\/saurabh-avatar\.jpg$/);
+  await expect.poll(() => portrait.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   await expect(section.getByText('DUBAI')).toBeVisible();
   await expect(section.getByText('TRAVEL / 01')).toBeVisible();
   await expect(section.getByText('OMAN / 02')).toBeVisible();
@@ -115,5 +117,23 @@ test('responsive layout and AI Lab touch targets pass the viewport matrix', asyn
   const menu = page.getByRole('button', { name: 'Open navigation' });
   await menu.focus();
   await expect(menu).toBeFocused();
+});
+
+test('small informational labels meet WCAG AA contrast on the dark canvas', async ({ page }) => {
+  await page.goto('./');
+  const colors = await page.locator('.hero-meta, .hero-scroll, .section-number, .evolution-item small, .lab-node span, .cap-top span, .timeline span, .build-log em, .footer').evaluateAll(elements => {
+    const luminance = (rgb: string) => {
+      const values = rgb.match(/[\d.]+/g)?.slice(0, 3).map(Number) ?? [0, 0, 0];
+      const linear = values.map(value => { const channel = value / 255; return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4; });
+      return linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722;
+    };
+    const background = luminance('rgb(5, 5, 5)');
+    return elements.map(element => {
+      const foreground = luminance(getComputedStyle(element).color);
+      return (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05);
+    });
+  });
+  expect(colors.length).toBeGreaterThan(0);
+  expect(Math.min(...colors)).toBeGreaterThanOrEqual(4.5);
 });
 
