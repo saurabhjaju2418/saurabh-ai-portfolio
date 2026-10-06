@@ -77,8 +77,10 @@ test.describe('portfolio quality gates', () => {
     await expect(page.locator('meta[name="twitter:image"]')).toHaveCount(1);
     await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
     await expect(page.locator('img:not([alt])')).toHaveCount(0);
-    await expect(page.request.get('/robots.txt')).resolves.toMatchObject({ ok: true });
-    await expect(page.request.get('/sitemap.xml')).resolves.toMatchObject({ ok: true });
+    const robots = await page.request.get('/robots.txt');
+    const sitemap = await page.request.get('/sitemap.xml');
+    expect(robots.ok()).toBeTruthy();
+    expect(sitemap.ok()).toBeTruthy();
   });
 
 });
