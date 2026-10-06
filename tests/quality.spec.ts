@@ -67,4 +67,18 @@ test.describe('portfolio quality gates', () => {
     await expect(page.locator('a[href^="mailto:"]')).toHaveCount(1);
     await expect(page.locator('a[target="_blank"][rel="noreferrer"]')).toHaveCount(5);
   });
+
+  test('launch checklist SEO and accessibility essentials are present', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('title')).toHaveText('Saurabh Jaju — AI Engineer');
+    await expect(page.locator('meta[name="description"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /https:\/\//);
+    await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveCount(1);
+    await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
+    await expect(page.locator('img:not([alt])')).toHaveCount(0);
+    await expect(page.request.get('/robots.txt')).resolves.toMatchObject({ ok: true });
+    await expect(page.request.get('/sitemap.xml')).resolves.toMatchObject({ ok: true });
+  });
+
 });
