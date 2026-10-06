@@ -44,6 +44,15 @@ test.describe('portfolio quality gates', () => {
     }
   });
 
+  test('engineering evolution reveals when it enters the viewport', async ({ page }) => {
+    await page.goto('/');
+    const evolution = page.locator('.evolution');
+    await expect(evolution).not.toHaveClass(/is-visible/);
+    await evolution.scrollIntoViewIfNeeded();
+    await expect(evolution).toHaveClass(/is-visible/);
+    await expect(evolution.locator('.evolution-item')).toHaveCount(9);
+  });
+
   test('reduced motion disables long-running animations', async ({ browser }) => {
     const context = await browser.newContext({ reducedMotion: 'reduce' });
     const page = await context.newPage();
@@ -68,3 +77,4 @@ test.describe('portfolio quality gates', () => {
     await expect(page.locator('a[target="_blank"][rel="noreferrer"]')).toHaveCount(5);
   });
 });
+
