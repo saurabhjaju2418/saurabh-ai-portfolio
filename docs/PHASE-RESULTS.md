@@ -98,9 +98,9 @@ Implemented: final CTA, working GitHub URL, verified LinkedIn profile URL and em
 CI run `37452871396` verified the GitHub, LinkedIn, and email destinations in the browser.
 
 ## Phase 12 — Responsive + Accessibility
-**STATUS: BLOCKED — expanded viewport/accessibility matrix awaiting CI**
+**STATUS: BLOCKED — contrast and visual accessibility review pending**
 
-Target matrix is defined for 1440, 1280, 1024, 768, 390 and 360px. Keyboard focus, semantic HTML, touch behavior, contrast and reduced-motion verification require browser execution.
+CI run `37453474534` passed the 360, 390, 768, 1024, 1280 and 1440px overflow matrix, 44px AI Lab touch-target check, mobile-menu keyboard focus check, reduced-motion smoke test and desktop/mobile captures. Semantic labels are exercised by the interaction tests. Phase 12 remains blocked until text contrast and visual accessibility are reviewed; this host could not display the CI screenshots for inspection.
 
 ## Phase 13 — Performance
 **STATUS: BLOCKED — production/browser profiling required**
