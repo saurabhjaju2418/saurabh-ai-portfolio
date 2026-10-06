@@ -18,7 +18,8 @@ A phase is accepted only when its acceptance criteria pass. Known critical defec
 | 5 — AI Capabilities | PASS | CI run `37450273454` passed a targeted check for all eight capability areas and representative descriptions, plus production build and desktop/mobile capture. |
 | 6 — Tech Stack | PASS | CI run `37450829864` passed a targeted check for all five technology groups and representative software/AI stack terms, plus production build and preview capture. |
 | 7 — Project Case Studies | PASS | CI run `37451283715` passed project-title, repository-link, and no-fabricated-metrics checks plus build and responsive preview capture. |
-| 8 — Experience | BLOCKED | Career-direction narrative is implemented; targeted wording and claim-boundary verification is pending. |
+| 8 — Experience | PASS | CI run `37451807312` passed experience-layer and claim-boundary checks plus build and responsive preview capture. |
+| 9 — GitHub / Build Log | BLOCKED | Build log entries are implemented; targeted content and fabricated-activity check is pending. |
 
 ## Phase 1 verification note
 
