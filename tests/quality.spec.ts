@@ -70,7 +70,7 @@ test.describe('portfolio quality gates', () => {
 
   test('launch checklist SEO and accessibility essentials are present', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('title')).toHaveText('Saurabh Jaju — AI Engineer');
+    await expect(page).toHaveTitle('Saurabh Jaju — AI Engineer');
     await expect(page.locator('meta[name="description"]')).toHaveCount(1);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /https:\/\//);
     await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);
