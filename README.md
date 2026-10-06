@@ -29,8 +29,9 @@
 | 5 — AI Capabilities | ✅ PASS — all eight areas verified in CI |
 | 6 — Tech Stack | ✅ PASS — five groups verified in CI |
 | 7 — Project Case Studies | ✅ PASS — project evidence checked in CI |
-| 8 — Experience | ⏳ BLOCKED — career-claim review pending |
-| 9–16 | ⏳ Blocked until the current phase gate passes |
+| 8 — Experience | ✅ PASS — trajectory and claim boundaries checked in CI |
+| 9 — GitHub / Build Log | ⏳ BLOCKED — build log verification pending |
+| 10–16 | ⏳ Blocked until the current phase gate passes |
 
 See [`docs/PHASE-GATES.md`](./docs/PHASE-GATES.md) for the live gate record.
 
