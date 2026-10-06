@@ -28,8 +28,9 @@
 | 4 — AI Engineering Lab | ✅ PASS — tool interaction checks passed in CI |
 | 5 — AI Capabilities | ✅ PASS — all eight areas verified in CI |
 | 6 — Tech Stack | ✅ PASS — five groups verified in CI |
-| 7 — Project Case Studies | ⏳ BLOCKED — project evidence check pending |
-| 8–16 | ⏳ Blocked until the current phase gate passes |
+| 7 — Project Case Studies | ✅ PASS — project evidence checked in CI |
+| 8 — Experience | ⏳ BLOCKED — career-claim review pending |
+| 9–16 | ⏳ Blocked until the current phase gate passes |
 
 See [`docs/PHASE-GATES.md`](./docs/PHASE-GATES.md) for the live gate record.
 
