@@ -42,7 +42,7 @@ The timeline uses viewport entry with observer cleanup and reduced-motion-safe s
 ## Phase 4 — AI Engineering Lab
 **STATUS: PASS — CI interaction and preview verification**
 
-Implemented: User → Agent → Planner → LLM → Tools → Execution → Evaluation → Result flow, interactive nodes, animated data flow and mobile wrapping fallback. The Tools node reveals labeled integration categories and the active-node description is announced as a live status. CI verification of these details is pending.
+Implemented: User → Agent → Planner → LLM → Tools → Execution → Evaluation → Result flow, interactive nodes, animated data flow and mobile wrapping fallback. The Tools node reveals labeled integration categories and the active-node description is announced as a live status.
 
 The Phase 4 targeted browser check passed in GitHub Actions run `37449255614` for branch revision `d258a0444d5837ca12e0d3aded4358f1d54bb323`. Production build, browser smoke/quality checks, and desktop/mobile preview capture passed. Local profiling remains part of the dedicated Phase 13 gate.
 
@@ -61,14 +61,16 @@ Implemented: logical Software Engineering, Cloud/DevOps, Data, AI Engineering an
 The targeted browser test verified all five domain groups and representative software and AI stack labels in CI run `37450829864`, alongside production build, smoke checks, and desktop/mobile preview capture.
 
 ## Phase 7 — Project Case Studies
-**STATUS: BLOCKED — Phase 7 case-study verification pending**
+**STATUS: PASS — case-study evidence verified in CI**
 
 Implemented: XSD → Java → JSON Schema automation, AI/developer automation, WASOLA/API modernization, Jarvis and WhatsApp Business Assistant. Repository links were added where the repository is available and appropriate.
 
 Metrics are intentionally not invented.
 
+CI run `37451283715` passed the targeted project-title, repository-link, and no-fabricated-metrics check, in addition to production build and desktop/mobile capture.
+
 ## Phase 8 — Experience
-**STATUS: BLOCKED — Phase 3 gate pending**
+**STATUS: BLOCKED — Phase 8 experience verification pending**
 
 Implemented as a trajectory rather than copied résumé bullets: current AI-engineering direction, senior software engineering foundation and Cloud/DevOps foundation.
 
