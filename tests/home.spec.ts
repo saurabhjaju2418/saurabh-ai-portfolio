@@ -18,3 +18,14 @@ test('reduced motion remains usable', async ({ browser }) => {
   await expect(page.getByRole('heading', { name: /Let's build intelligent systems/i })).toBeVisible();
   await context.close();
 });
+
+test('AI Lab explains tool integration categories when selected', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /Inspect Tools node/i }).click();
+  await expect(page.getByRole('status')).toContainText('ACTIVE NODE / TOOLS');
+  const integrations = page.locator('.tool-integrations');
+  for (const tool of ['GitHub', 'APIs', 'Databases', 'Enterprise systems', 'Developer tools']) {
+    await expect(integrations.getByText(tool, { exact: true })).toBeVisible();
+  }
+});
+
