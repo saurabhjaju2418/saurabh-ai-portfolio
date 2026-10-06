@@ -60,3 +60,14 @@ test('project case studies show bounded evidence and real repository links', asy
   await expect(section.getByText(/metrics|%|\b[0-9]+x\b/i)).toHaveCount(0);
 });
 
+test('experience presents an engineering trajectory without invented metrics', async ({ page }) => {
+  await page.goto('/');
+  const section = page.locator('#experience');
+  await expect(section.getByRole('heading', { name: /Enterprise engineering → AI engineering/i })).toBeVisible();
+  await expect(section.getByText('AI ENGINEERING', { exact: true })).toBeVisible();
+  await expect(section.getByText('SOFTWARE ENGINEERING', { exact: true })).toBeVisible();
+  await expect(section.getByText('CLOUD / DEVOPS', { exact: true })).toBeVisible();
+  await expect(section.getByText(/Java · APIs · Microservices · Enterprise integration/i)).toBeVisible();
+  await expect(section.getByText(/\b[0-9]+%|\b[0-9]+ years?\b/i)).toHaveCount(0);
+});
+
