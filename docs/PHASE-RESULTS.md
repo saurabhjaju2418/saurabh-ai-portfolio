@@ -33,16 +33,16 @@ Implemented: immediate `SAURABH JAJU · AI ENGINEER` positioning, oversized typo
 The latest green CI build job passed the smoke and responsive quality suite, including the supported viewport matrix and reduced-motion checks. Desktop and mobile preview capture also completed.
 
 ## Phase 3 — About + Engineering Evolution
-**STATUS: BLOCKED — targeted scroll verification pending**
+**STATUS: PASS — targeted scroll verification and CI suite**
 
 Implemented: Java → Microservices → APIs → Cloud → DevOps → Automation → GenAI → Agentic AI → AI Engineering timeline, concise narrative and non-invented positioning. Review found the timeline highlight was incorrectly coupled to the AI Lab selection. It now reveals on viewport entry with a reduced-motion-safe stagger.
 
-TypeScript passes locally after the fix. A targeted browser check was added; this phase remains blocked until that check passes in CI. Local browser execution is restricted by Windows sandbox `spawn EPERM`.
+The timeline uses viewport entry with observer cleanup and reduced-motion-safe staggering. TypeScript passed locally and the targeted browser check passed in PR CI run `37447547099` for revision `7b8b5abc11d6754953921ad389056cb70ea17702`.
 
 ## Phase 4 — AI Engineering Lab
-**STATUS: BLOCKED — Phase 3 gate pending**
+**STATUS: BLOCKED — Phase 4 targeted verification pending**
 
-Implemented: User → Agent → Planner → LLM → Tools → Execution → Evaluation → Result flow, interactive nodes, animated data flow and mobile wrapping fallback.
+Implemented: User → Agent → Planner → LLM → Tools → Execution → Evaluation → Result flow, interactive nodes, animated data flow and mobile wrapping fallback. The Tools node reveals labeled integration categories and the active-node description is announced as a live status. CI verification of these details is pending.
 
 Browser/performance verification remains required.
 
