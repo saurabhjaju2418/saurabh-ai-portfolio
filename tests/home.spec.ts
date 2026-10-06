@@ -81,3 +81,21 @@ test('build log presents active work without a fabricated contribution graph', a
   await expect(section.locator('svg')).toHaveCount(0);
 });
 
+test('personal section uses original lightweight visual panels', async ({ page }) => {
+  await page.goto('/');
+  const section = page.locator('#personal');
+  await expect(section.getByRole('heading', { name: /Engineering is the craft/i })).toBeVisible();
+  await expect(section.locator('.poster')).toHaveCount(3);
+  await expect(section.getByText('DUBAI')).toBeVisible();
+  await expect(section.getByText('TRAVEL / 01')).toBeVisible();
+  await expect(section.getByText('OMAN / 02')).toBeVisible();
+});
+
+test('contact links use the established professional destinations', async ({ page }) => {
+  await page.goto('/');
+  const section = page.locator('#contact');
+  await expect(section.getByRole('link', { name: /GitHub/ })).toHaveAttribute('href', 'https://github.com/saurabhjaju2418');
+  await expect(section.getByRole('link', { name: /LinkedIn/ })).toHaveAttribute('href', 'https://ae.linkedin.com/in/saurabhjaju');
+  await expect(section.getByRole('link', { name: /Email/ })).toHaveAttribute('href', 'mailto:saurabhjaju2418@gmail.com');
+});
+
