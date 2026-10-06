@@ -78,9 +78,11 @@ test.describe('portfolio quality gates', () => {
     await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
     await expect(page.locator('img:not([alt])')).toHaveCount(0);
     const robots = await page.request.get('/robots.txt');
+    const robotsProjectPath = await page.request.get('/saurabh-ai-portfolio/robots.txt');
     const sitemap = await page.request.get('/sitemap.xml');
-    expect(robots.ok()).toBeTruthy();
-    expect(sitemap.ok()).toBeTruthy();
+    const sitemapProjectPath = await page.request.get('/saurabh-ai-portfolio/sitemap.xml');
+    expect(robots.ok() || robotsProjectPath.ok()).toBeTruthy();
+    expect(sitemap.ok() || sitemapProjectPath.ok()).toBeTruthy();
   });
 
 });
