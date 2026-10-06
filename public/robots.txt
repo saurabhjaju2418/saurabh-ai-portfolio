@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saurabhjaju2418.github.io/saurabh-ai-portfolio/sitemap.xml

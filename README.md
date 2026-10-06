@@ -95,6 +95,24 @@ Agentic AI
 AI Engineering
 ```
 
+## Website Launch Checklist
+
+The portfolio now includes the launch-readiness controls demonstrated in the reference video:
+
+- ✅ Custom 404 page
+- ✅ Page title and primary SEO metadata
+- ✅ Open Graph + Twitter preview image metadata
+- ✅ XML sitemap at `/sitemap.xml`
+- ✅ `robots.txt` with sitemap discovery
+- ✅ Internal section links verified by Playwright
+- ✅ Structured data (`Person`) for search-engine context
+- ✅ Favicon
+- ✅ HTTPS/security headers on Vercel
+- ✅ Reduced-motion and accessibility gates
+- ✅ No public contact form, so there is no form submission/spam attack surface to protect
+
+Google Search Console sitemap submission remains a deployment/account action: once the final public URL is confirmed, submit `/sitemap.xml` in the Sitemaps report. Google documents that sitemap submission is performed from Search Console and requires owner permissions. 
+
 ## Quality Bar
 
 The target is not simply **“website runs.”**
