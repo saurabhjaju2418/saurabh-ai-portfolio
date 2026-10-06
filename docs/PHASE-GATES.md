@@ -20,9 +20,9 @@ A phase is accepted only when its acceptance criteria pass. Known critical defec
 | 7 — Project Case Studies | PASS | CI run `37451283715` passed project-title, repository-link, and no-fabricated-metrics checks plus build and responsive preview capture. |
 | 8 — Experience | PASS | CI run `37451807312` passed experience-layer and claim-boundary checks plus build and responsive preview capture. |
 | 9 — GitHub / Build Log | PASS | CI run `37452252330` verified the three build-log entries and checked for fabricated contribution-graph artwork; production build and previews passed. |
-| 10 — Personal / Photography | PASS | CI run `37452252330` verified the three original visual panels. Personal photography is optional technical debt; no supplied personal photos are in the repo. |
-| 11 — Contact / Final Scene | PASS | CI run `37452252330` verified the GitHub, LinkedIn and email link destinations. |
-| 12 — Responsive + Accessibility | BLOCKED | Full viewport, keyboard, touch, semantic, contrast and reduced-motion gate needs targeted matrix checks and visual review. |
+| 10 — Personal / Photography | PASS | CI run `37452871396` verified the three original visual panels. Personal photography is optional technical debt; no supplied personal photos are in the repo. |
+| 11 — Contact / Final Scene | PASS | CI run `37452871396` verified the GitHub, LinkedIn and email link destinations. |
+| 12 — Responsive + Accessibility | BLOCKED | Expanded viewport, keyboard focus and touch-target matrix is pending CI; semantic, contrast and reduced-motion criteria still need review. |
 
 ## Phase 1 verification note
 
