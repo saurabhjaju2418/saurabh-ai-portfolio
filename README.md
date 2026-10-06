@@ -22,8 +22,10 @@
 | Phase | Status |
 |---|---|
 | 0 — Reference & Discovery | ✅ PASS |
-| 1 — Foundation | ⛔ BLOCKED — production build verification pending |
-| 2–16 | ⏳ Pending gated completion |
+| 1 — Foundation | ✅ PASS — production build and browser CI passed |
+| 2 — Cinematic Hero | ✅ PASS — responsive and reduced-motion checks passed |
+| 3 — Engineering Evolution | ⛔ BLOCKED — scroll-triggered timeline fix awaits CI verification |
+| 4–16 | ⏳ Blocked until the current phase gate passes |
 
 See [`docs/PHASE-GATES.md`](./docs/PHASE-GATES.md) for the live gate record.
 
@@ -121,3 +123,4 @@ This project is licensed under the **MIT License**. See [`LICENSE`](./LICENSE).
 **Let's build intelligent systems.**
 
 </div>
+
