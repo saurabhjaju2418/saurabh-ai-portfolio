@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import type { ReactNode } from 'react';
+import { useEffect, useState } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { ArrowDownRight, Bot, BrainCircuit, Cloud, Code2, Database, Layers3, Mail, Menu, Network, Sparkles, X, Zap } from 'lucide-react';
 
 type Capability = readonly [string, string, typeof Code2];
@@ -38,10 +38,21 @@ function Nav(){const [open,setOpen]=useState(false);return <header className="na
 function Section({id,kicker,title,children,number}:{id:string;kicker:string;title:string;children:ReactNode;number?:string}){return <section id={id} className="section"><div className="container"><div className="section-head"><p className="kicker">{kicker}</p>{number&&<span className="section-number">{number}</span>}</div><h2>{title}</h2>{children}</div></section>}
 function App(){
   const [activeNode,setActiveNode]=useState('Agent');
-  const activeIndex=useMemo(()=>labNodes.indexOf(activeNode),[activeNode]);
+  const activeIndex=labNodes.indexOf(activeNode);
+  const [evolutionVisible,setEvolutionVisible]=useState(false);
+  useEffect(()=>{
+    const timeline=document.querySelector('.evolution');
+    if(!timeline)return;
+    if(!('IntersectionObserver' in window)){setEvolutionVisible(true);return;}
+    const observer=new IntersectionObserver(([entry])=>{
+      if(entry.isIntersecting){setEvolutionVisible(true);observer.disconnect();}
+    },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+    observer.observe(timeline);
+    return ()=>observer.disconnect();
+  },[]);
   return <div id="top"><Nav/><main>
     <section className="hero"><div className="hero-grid" aria-hidden="true"/><div className="hero-glow"/><div className="container hero-inner"><p className="eyebrow">SAURABH JAJU · AI ENGINEER</p><h1>Building <span>intelligent systems</span><br/>with production-grade engineering.</h1><p className="hero-copy">Senior Software Engineer evolving into AI Engineering — software engineering, cloud, automation, GenAI and agentic systems. From enterprise APIs to AI-ready engineering workflows.</p><div className="hero-actions"><a className="button primary" href="#work">Explore the work <ArrowDownRight size={18}/></a><a className="button ghost" href="#lab">Enter the AI lab</a></div><div className="hero-meta"><span>JAVA / CLOUD / AI / AGENTS</span><span>01 — ENGINEERING × INTELLIGENCE</span></div></div><div className="hero-scroll" aria-hidden="true"><span/>SCROLL TO EXPLORE</div></section>
-    <Section id="about" kicker="01 / ENGINEERING EVOLUTION" number="01" title="From distributed systems to intelligent systems."><p className="lead">A production engineering foundation is the starting point for AI engineering: APIs, distributed systems, cloud delivery, automation and the discipline to make intelligent systems observable, testable and reliable.</p><div className="focus-grid">{[['Software Engineering','Java · Spring Boot · Microservices · APIs',Code2],['Cloud & DevOps','Docker · Kubernetes · CI/CD · Cloud',Cloud],['AI Engineering','GenAI · LLMs · RAG · Agentic AI',Bot],['Intelligent Systems','Automation · Evaluation · Developer tooling',Network]].map(([title,text,Icon])=><article className="focus-card" key={title as string}><Icon size={22}/><h3>{title as string}</h3><p>{text as string}</p></article>)}</div><div className="evolution"><div className="evolution-line"/>{timeline.map(([n,title,text],i)=><div className={`evolution-item ${i<=activeIndex?'lit':''}`} key={n}><span>{n}</span><div><b>{title}</b><small>{text}</small></div></div>)}</div></Section>
+    <Section id="about" kicker="01 / ENGINEERING EVOLUTION" number="01" title="From distributed systems to intelligent systems."><p className="lead">A production engineering foundation is the starting point for AI engineering: APIs, distributed systems, cloud delivery, automation and the discipline to make intelligent systems observable, testable and reliable.</p><div className="focus-grid">{[['Software Engineering','Java · Spring Boot · Microservices · APIs',Code2],['Cloud & DevOps','Docker · Kubernetes · CI/CD · Cloud',Cloud],['AI Engineering','GenAI · LLMs · RAG · Agentic AI',Bot],['Intelligent Systems','Automation · Evaluation · Developer tooling',Network]].map(([title,text,Icon])=><article className="focus-card" key={title as string}><Icon size={22}/><h3>{title as string}</h3><p>{text as string}</p></article>)}</div><div className={`evolution ${evolutionVisible?'is-visible':''}`}><div className="evolution-line" aria-hidden="true"/>{timeline.map(([n,title,text],i)=><div className="evolution-item" key={n} style={{'--step-index':i} as CSSProperties}><span>{n}</span><div><b>{title}</b><small>{text}</small></div></div>)}</div></Section>
     <Section id="lab" kicker="02 / AI ENGINEERING LAB" number="02" title="Systems, not slogans."><div className="lab-card"><div className="lab-orbit orbit-one"/><div className="lab-orbit orbit-two"/><div className="lab-flow">{labNodes.map((node,i)=><div key={node} className="flow-unit"><button className={`lab-node ${activeNode===node?'active':''}`} onClick={()=>setActiveNode(node)} aria-label={`Inspect ${node} node`}><span>{String(i+1).padStart(2,'0')}</span>{node}</button>{i<labNodes.length-1&&<div className={`flow-line ${i<activeIndex?'active':''}`}><i/></div>}</div>)}</div><div className="lab-detail"><span>ACTIVE NODE / {activeNode.toUpperCase()}</span><p>{activeNode==='User'?'Intent enters the system and becomes an explicit task.':activeNode==='Agent'?'The agent interprets intent and decides which capabilities are needed.':activeNode==='Planner'?'Planning decomposes the goal into executable steps.':activeNode==='LLM'?'The model reasons over instructions, context and available tools.':activeNode==='Tools'?'External tools provide real-world actions and enterprise context.':activeNode==='Execution'?'The system executes actions with observable state and controlled side effects.':activeNode==='Evaluation'?'Outputs are checked against deterministic and AI-assisted quality gates.':'A usable result is returned to the user with the relevant context.'}</p></div></div></Section>
     <Section id="capabilities" kicker="03 / AI CAPABILITIES" number="03" title="A practical AI engineering surface area."><div className="capability-grid">{capabilities.map(([title,text,Icon],i)=><article className="capability" key={title}><div className="cap-top"><Icon size={19}/><span>AI / {String(i+1).padStart(2,'0')}</span></div><h3>{title}</h3><p>{text}</p></article>)}</div></Section>
     <Section id="stack" kicker="04 / TECH STACK" number="04" title="Production depth. Modern AI breadth."><div className="stack-grid">{stack.map(([title,items,Icon])=><article className="stack-card" key={title}><Icon size={21}/><h3>{title}</h3><div className="chip-list">{items.map(item=><span key={item}>{item}</span>)}</div></article>)}</div></Section>
@@ -53,3 +64,4 @@ function App(){
   </main><footer className="footer"><span>© 2026 Saurabh Jaju</span><span>AI ENGINEER / SOFTWARE ENGINEERING / CLOUD / AGENTIC AI</span></footer></div>
 }
 export default App;
+
