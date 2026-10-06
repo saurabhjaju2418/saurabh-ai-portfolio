@@ -30,8 +30,11 @@
 | 6 — Tech Stack | ✅ PASS — five groups verified in CI |
 | 7 — Project Case Studies | ✅ PASS — project evidence checked in CI |
 | 8 — Experience | ✅ PASS — trajectory and claim boundaries checked in CI |
-| 9 — GitHub / Build Log | ⏳ BLOCKED — build log verification pending |
-| 10–16 | ⏳ Blocked until the current phase gate passes |
+| 9 — GitHub / Build Log | ✅ PASS — activity claims checked in CI |
+| 10 — Personal / Photography | ✅ PASS — original visual panels checked; photos remain optional debt |
+| 11 — Contact / Final Scene | ✅ PASS — contact links checked in CI |
+| 12 — Responsive + Accessibility | ⏳ BLOCKED — full viewport/accessibility review pending |
+| 13–16 | ⏳ Blocked until the current phase gate passes |
 
 See [`docs/PHASE-GATES.md`](./docs/PHASE-GATES.md) for the live gate record.
 
