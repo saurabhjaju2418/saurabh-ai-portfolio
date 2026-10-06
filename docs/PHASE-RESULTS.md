@@ -77,19 +77,25 @@ Implemented as a trajectory rather than copied résumé bullets: current AI-engi
 The targeted check verified the three experience layers and claim boundaries in CI run `37451807312`, alongside production build and responsive preview capture.
 
 ## Phase 9 — GitHub / Build Log
-**STATUS: BLOCKED — Phase 9 build-log verification pending**
+**STATUS: PASS — build log verified in CI**
 
 Implemented: AI experiments, developer automation and this portfolio build log. No fake contribution graph or fabricated repository activity is shown.
 
+The targeted CI check verified all three build-log entries and the lack of contribution-graph SVGs in run `37452252330`; build and responsive preview capture also passed.
+
 ## Phase 10 — Personal / Photography
-**STATUS: BLOCKED — Phase 3 gate pending**
+**STATUS: PASS — personal visual panels verified in CI**
 
 Implemented: restrained personal/travel visual treatment designed not to overpower the professional narrative. Final photographic assets can be added later without architectural changes.
 
+CI run `37452252330` verified the three original CSS poster panels. Technical debt: user-supplied personal photography has not been provided; current abstract panels remain an intentional lightweight treatment.
+
 ## Phase 11 — Contact / Final Scene
-**STATUS: BLOCKED — Phase 3 gate pending**
+**STATUS: PASS — contact destinations verified in CI**
 
 Implemented: final CTA, working GitHub URL, verified LinkedIn profile URL and email link. Production/domain URL is intentionally not claimed until a domain is selected.
+
+CI run `37452252330` verified the GitHub, LinkedIn, and email destinations in the browser.
 
 ## Phase 12 — Responsive + Accessibility
 **STATUS: BLOCKED — browser matrix required**
