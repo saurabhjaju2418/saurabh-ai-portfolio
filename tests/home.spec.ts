@@ -71,3 +71,13 @@ test('experience presents an engineering trajectory without invented metrics', a
   await expect(section.getByText(/\b[0-9]+%|\b[0-9]+ years?\b/i)).toHaveCount(0);
 });
 
+test('build log presents active work without a fabricated contribution graph', async ({ page }) => {
+  await page.goto('/');
+  const section = page.locator('#build-log');
+  await expect(section.getByRole('heading', { name: 'Still building.' })).toBeVisible();
+  await expect(section.getByText('Agentic engineering experiments')).toBeVisible();
+  await expect(section.getByText('Developer automation')).toBeVisible();
+  await expect(section.getByText('Portfolio system')).toBeVisible();
+  await expect(section.locator('svg')).toHaveCount(0);
+});
+
