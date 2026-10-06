@@ -50,3 +50,13 @@ test('technology stack is grouped by engineering domain', async ({ page }) => {
   await expect(section.getByText('AI Evaluation', { exact: true })).toBeVisible();
 });
 
+test('project case studies show bounded evidence and real repository links', async ({ page }) => {
+  await page.goto('/');
+  const section = page.locator('#work');
+  for (const project of ['XSD → Java → JSON Schema', 'AI / Developer Automation', 'WASOLA / API Modernization', 'Jarvis / Intelligent Assistant', 'WhatsApp Business Assistant']) {
+    await expect(section.getByRole('heading', { name: project, exact: true })).toBeVisible();
+  }
+  await expect(section.getByRole('link', { name: 'Open repository ↗' }).first()).toHaveAttribute('href', /github\.com\/saurabhjaju2418\//);
+  await expect(section.getByText(/metrics|%|\b[0-9]+x\b/i)).toHaveCount(0);
+});
+
