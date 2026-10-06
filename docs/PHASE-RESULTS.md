@@ -88,7 +88,7 @@ The targeted CI check verified all three build-log entries and the lack of contr
 
 Implemented: restrained personal/travel visual treatment using the portrait from the existing `saurabh-jaju-3d-portfolio` repository, copied into this project's own `public/assets` directory. The source repository remains unchanged.
 
-The portrait is copied from `saurabh-jaju-3d-portfolio` into this repository's `public/assets/saurabh-avatar.jpg`; the source repo is unchanged. Targeted CI run `37463043786` passed the production build and preview browser suite with the image present and the base path routed for GitHub Pages.
+The portrait is copied from `saurabh-jaju-3d-portfolio` into this repository's `public/assets/saurabh-avatar.jpg`; the source repo is unchanged. CI run `37464345351` passed the image-load and alt-text checks, production build, and responsive preview suite.
 
 ## Phase 11 — Contact / Final Scene
 **STATUS: PASS — contact destinations verified in CI**
@@ -98,9 +98,9 @@ Implemented: final CTA, working GitHub URL, verified LinkedIn profile URL and em
 CI run `37452871396` verified the GitHub, LinkedIn, and email destinations in the browser.
 
 ## Phase 12 — Responsive + Accessibility
-**STATUS: BLOCKED — contrast audit CI and final visual review pending**
+**STATUS: BLOCKED — final visual review pending**
 
-CI run `37453474534` passed the 360, 390, 768, 1024, 1280 and 1440px overflow matrix, 44px AI Lab touch-target check, mobile-menu keyboard focus check, reduced-motion smoke test and desktop/mobile captures. Semantic labels are exercised by the interaction tests. Phase 12 remains blocked until text contrast and visual accessibility are reviewed; this host could not display the CI screenshots for inspection.
+CI run `37464345351` passed the 360, 390, 768, 1024, 1280 and 1440px overflow matrix, 44px AI Lab touch-target check, mobile-menu keyboard focus check, reduced-motion smoke test, WCAG AA contrast audit for small informational labels, and desktop/mobile captures. Semantic labels are exercised by the interaction tests. Phase 12 remains blocked for a visual review: the local browser blocks the preview URL and the CI image artifact was not viewable in this session.
 
 ## Phase 13 — Performance
 **STATUS: BLOCKED — production/browser profiling required**
