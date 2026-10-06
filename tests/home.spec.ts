@@ -86,6 +86,7 @@ test('personal section uses original lightweight visual panels', async ({ page }
   const section = page.locator('#personal');
   await expect(section.getByRole('heading', { name: /Engineering is the craft/i })).toBeVisible();
   await expect(section.locator('.poster')).toHaveCount(3);
+  await expect(section.getByRole('img', { name: 'Portrait of Saurabh Jaju' })).toHaveAttribute('src', '/assets/saurabh-avatar.jpg');
   await expect(section.getByText('DUBAI')).toBeVisible();
   await expect(section.getByText('TRAVEL / 01')).toBeVisible();
   await expect(section.getByText('OMAN / 02')).toBeVisible();
