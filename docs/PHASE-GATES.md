@@ -10,9 +10,12 @@ A phase is accepted only when its acceptance criteria pass. Known critical defec
 
 | Phase | Status | Result |
 |---|---|---|
-| 0 — Reference & Discovery | PASS | Reference reviewed, design language documented, architecture and technical direction defined. |
-| 1 — Foundation | BLOCKED | Initial shell is committed, but a clean production build has not yet been verified in this environment. |
+| 0 — Reference & Discovery | PASS | GitHub reference notes document the 17.4-second Reel review, ten visual patterns, originality rules, information architecture and design direction. |
+| 1 — Foundation | PASS | Production build, browser smoke tests, desktop/mobile preview capture passed in GitHub Actions on `94cb9b0a995b66aa6590bebcea0ae7e47023dd94` (2026-10-02). |
+| 2 — Cinematic Hero | PASS | CI passed the hero/navigation/reduced-motion checks; the run captured 1440px desktop and 390px mobile previews. |
+| 3 — About + Engineering Evolution | BLOCKED | Fixed the timeline so it reveals when scrolled into view; TypeScript passes locally. Targeted browser verification is pending CI because local browser execution is restricted (`spawn EPERM`). |
 
 ## Phase 1 verification note
 
-The implementation includes the React/TypeScript/Vite shell, routing anchors, responsive navigation, design tokens, reusable section structure and reduced-motion handling. Dependency installation in the execution environment timed out twice, so the production-build criterion remains explicitly BLOCKED rather than being claimed as passed.
+The latest GitHub Actions build job passed dependency installation, production build, browser smoke tests, local preview startup, and desktop/mobile screenshot capture for the exact `main` revision above. The deployment job failed after the build job completed; deployment remains a separate open gate. Local Vite and Playwright execution on this Windows host are restricted by `spawn EPERM`, so browser checks are delegated to the repository's CI runner.
+
