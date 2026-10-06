@@ -38,3 +38,15 @@ test('AI capabilities present the full practical engineering surface area', asyn
   await expect(section.getByText(/production-minded AI systems/i)).toBeVisible();
   await expect(section.getByText(/quality gates/i)).toBeVisible();
 });
+
+test('technology stack is grouped by engineering domain', async ({ page }) => {
+  await page.goto('/');
+  const section = page.locator('#stack');
+  for (const group of ['Software Engineering', 'Cloud & DevOps', 'Data', 'AI Engineering', 'Developer AI']) {
+    await expect(section.getByRole('heading', { name: group, exact: true })).toBeVisible();
+  }
+  await expect(section.getByText('Java', { exact: true })).toBeVisible();
+  await expect(section.getByText('LLMs', { exact: true })).toBeVisible();
+  await expect(section.getByText('AI Evaluation', { exact: true })).toBeVisible();
+});
+
