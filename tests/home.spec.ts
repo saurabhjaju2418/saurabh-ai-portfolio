@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('portfolio loads and primary navigation works', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.getByRole('heading', { name: /Building intelligent systems/i })).toBeVisible();
   await expect(page.getByText('Saurabh Jaju', { exact: false }).first()).toBeVisible();
   await page.getByRole('link', { name: 'AI Lab', exact: true }).click();
@@ -12,15 +12,15 @@ test('portfolio loads and primary navigation works', async ({ page }) => {
 });
 
 test('reduced motion remains usable', async ({ browser }) => {
-  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const context = await browser.newContext({ baseURL: 'http://127.0.0.1:4173/saurabh-ai-portfolio/', reducedMotion: 'reduce' });
   const page = await context.newPage();
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.getByRole('heading', { name: /Let's build intelligent systems/i })).toBeVisible();
   await context.close();
 });
 
 test('AI Lab explains tool integration categories when selected', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.getByRole('button', { name: /Inspect Tools node/i }).click();
   await expect(page.getByRole('status')).toContainText('ACTIVE NODE / TOOLS');
   const integrations = page.locator('.tool-integrations');
@@ -30,7 +30,7 @@ test('AI Lab explains tool integration categories when selected', async ({ page 
 });
 
 test('AI capabilities present the full practical engineering surface area', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   const section = page.locator('#capabilities');
   for (const capability of ['GenAI', 'Agentic AI', 'RAG', 'AI Automation', 'AI Developer Tooling', 'Enterprise AI', 'Evaluation', 'Cloud AI']) {
     await expect(section.getByRole('heading', { name: capability, exact: true })).toBeVisible();
@@ -40,7 +40,7 @@ test('AI capabilities present the full practical engineering surface area', asyn
 });
 
 test('technology stack is grouped by engineering domain', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   const section = page.locator('#stack');
   for (const group of ['Software Engineering', 'Cloud & DevOps', 'Data', 'AI Engineering', 'Developer AI']) {
     await expect(section.getByRole('heading', { name: group, exact: true })).toBeVisible();
@@ -51,7 +51,7 @@ test('technology stack is grouped by engineering domain', async ({ page }) => {
 });
 
 test('project case studies show bounded evidence and real repository links', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   const section = page.locator('#work');
   for (const project of ['XSD → Java → JSON Schema', 'AI / Developer Automation', 'WASOLA / API Modernization', 'Jarvis / Intelligent Assistant', 'WhatsApp Business Assistant']) {
     await expect(section.getByRole('heading', { name: project, exact: true })).toBeVisible();
@@ -61,7 +61,7 @@ test('project case studies show bounded evidence and real repository links', asy
 });
 
 test('experience presents an engineering trajectory without invented metrics', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   const section = page.locator('#experience');
   await expect(section.getByRole('heading', { name: /Enterprise engineering → AI engineering/i })).toBeVisible();
   await expect(section.getByText('AI ENGINEERING', { exact: true })).toBeVisible();
@@ -72,7 +72,7 @@ test('experience presents an engineering trajectory without invented metrics', a
 });
 
 test('build log presents active work without a fabricated contribution graph', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   const section = page.locator('#build-log');
   await expect(section.getByRole('heading', { name: 'Still building.' })).toBeVisible();
   await expect(section.getByText('Agentic engineering experiments')).toBeVisible();
@@ -82,18 +82,18 @@ test('build log presents active work without a fabricated contribution graph', a
 });
 
 test('personal section uses original lightweight visual panels', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   const section = page.locator('#personal');
   await expect(section.getByRole('heading', { name: /Engineering is the craft/i })).toBeVisible();
   await expect(section.locator('.poster')).toHaveCount(3);
-  await expect(section.getByRole('img', { name: 'Portrait of Saurabh Jaju' })).toHaveAttribute('src', '/assets/saurabh-avatar.jpg');
+  await expect(section.getByRole('img', { name: 'Portrait of Saurabh Jaju' })).toHaveAttribute('src', /\/assets\/saurabh-avatar\.jpg$/);
   await expect(section.getByText('DUBAI')).toBeVisible();
   await expect(section.getByText('TRAVEL / 01')).toBeVisible();
   await expect(section.getByText('OMAN / 02')).toBeVisible();
 });
 
 test('contact links use the established professional destinations', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   const section = page.locator('#contact');
   await expect(section.getByRole('link', { name: /GitHub/ })).toHaveAttribute('href', 'https://github.com/saurabhjaju2418');
   await expect(section.getByRole('link', { name: /LinkedIn/ })).toHaveAttribute('href', 'https://ae.linkedin.com/in/saurabhjaju');
@@ -103,7 +103,7 @@ test('contact links use the established professional destinations', async ({ pag
 test('responsive layout and AI Lab touch targets pass the viewport matrix', async ({ page }) => {
   for (const width of [360, 390, 768, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
+    await page.goto('./');
     const dimensions = await page.evaluate(() => ({ document: document.documentElement.scrollWidth, viewport: window.innerWidth }));
     expect(dimensions.document, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewport);
     const tools = page.getByRole('button', { name: /Inspect Tools node/i });
@@ -111,7 +111,7 @@ test('responsive layout and AI Lab touch targets pass the viewport matrix', asyn
     expect(box?.height, `touch target height at ${width}px`).toBeGreaterThanOrEqual(44);
   }
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+  await page.goto('./');
   const menu = page.getByRole('button', { name: 'Open navigation' });
   await menu.focus();
   await expect(menu).toBeFocused();
