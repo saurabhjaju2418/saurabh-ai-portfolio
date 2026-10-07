@@ -22,8 +22,19 @@
 | Phase | Status |
 |---|---|
 | 0 — Reference & Discovery | ✅ PASS |
-| 1 — Foundation | ⛔ BLOCKED — production build verification pending |
-| 2–16 | ⏳ Pending gated completion |
+| 1 — Foundation | ✅ PASS — production build and browser CI passed |
+| 2 — Cinematic Hero | ✅ PASS — responsive and reduced-motion checks passed |
+| 3 — Engineering Evolution | ✅ PASS — targeted scroll check passed in CI |
+| 4 — AI Engineering Lab | ✅ PASS — tool interaction checks passed in CI |
+| 5 — AI Capabilities | ✅ PASS — all eight areas verified in CI |
+| 6 — Tech Stack | ✅ PASS — five groups verified in CI |
+| 7 — Project Case Studies | ✅ PASS — project evidence checked in CI |
+| 8 — Experience | ✅ PASS — trajectory and claim boundaries checked in CI |
+| 9 — GitHub / Build Log | ✅ PASS — activity claims checked in CI |
+| 10 — Personal / Photography | ✅ PASS — portrait reused from existing portfolio; source repo unchanged |
+| 11 — Contact / Final Scene | ✅ PASS — contact links checked in CI |
+| 12 — Responsive + Accessibility | ⏳ BLOCKED — automated checks pass; visual review pending |
+| 13–16 | ⏳ Blocked until the current phase gate passes |
 
 See [`docs/PHASE-GATES.md`](./docs/PHASE-GATES.md) for the live gate record.
 
@@ -139,3 +150,4 @@ This project is licensed under the **MIT License**. See [`LICENSE`](./LICENSE).
 **Let's build intelligent systems.**
 
 </div>
+

@@ -28,7 +28,7 @@ test.describe('portfolio quality gates', () => {
 
   test('mobile navigation is keyboard accessible', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/');
+    await page.goto('./');
     const menu = page.getByRole('button', { name: 'Open navigation' });
     await menu.focus();
     await expect(menu).toBeFocused();
@@ -37,17 +37,26 @@ test.describe('portfolio quality gates', () => {
   });
 
   test('all internal anchors resolve to sections', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     const anchors = await page.locator('a[href^="#"]').evaluateAll(as => as.map(a => a.getAttribute('href')));
     for (const href of anchors) {
       if (href && href !== '#top') await expect(page.locator(href)).toHaveCount(1);
     }
   });
 
+  test('engineering evolution reveals when it enters the viewport', async ({ page }) => {
+    await page.goto('./');
+    const evolution = page.locator('.evolution');
+    await expect(evolution).not.toHaveClass(/is-visible/);
+    await evolution.scrollIntoViewIfNeeded();
+    await expect(evolution).toHaveClass(/is-visible/);
+    await expect(evolution.locator('.evolution-item')).toHaveCount(9);
+  });
+
   test('reduced motion disables long-running animations', async ({ browser }) => {
     const context = await browser.newContext({ reducedMotion: 'reduce' });
     const page = await context.newPage();
-    await page.goto('/');
+    await page.goto('./');
     const state = await page.evaluate(() => ({
       media: matchMedia('(prefers-reduced-motion: reduce)').matches,
       durations: ['.hero-glow', '.lab-orbit', '.hero-scroll span'].map(selector => getComputedStyle(document.querySelector(selector)!).animationDuration),
@@ -60,7 +69,7 @@ test.describe('portfolio quality gates', () => {
   });
 
   test('basic accessibility structure is present', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     await expect(page.locator('html[lang="en"]')).toHaveCount(1);
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('h2')).toHaveCount(9);
@@ -86,3 +95,4 @@ test.describe('portfolio quality gates', () => {
   });
 
 });
+

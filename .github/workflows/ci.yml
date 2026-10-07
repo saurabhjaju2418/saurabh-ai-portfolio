@@ -30,11 +30,11 @@ jobs:
       - name: Start production preview
         run: |
           npm run preview -- --host 127.0.0.1 > /tmp/portfolio-preview.log 2>&1 &
-          npx wait-on http://127.0.0.1:4173
+          npx wait-on http://127.0.0.1:4173/saurabh-ai-portfolio/
       - name: Capture desktop final preview
-        run: npx playwright screenshot --browser chromium --viewport-size="1440,1000" --wait-for-timeout=2500 http://127.0.0.1:4173 /tmp/portfolio-desktop.png
+        run: npx playwright screenshot --browser chromium --viewport-size="1440,1000" --wait-for-timeout=2500 http://127.0.0.1:4173/saurabh-ai-portfolio/ /tmp/portfolio-desktop.png
       - name: Capture mobile final preview
-        run: npx playwright screenshot --browser chromium --viewport-size="390,844" --wait-for-timeout=2500 http://127.0.0.1:4173 /tmp/portfolio-mobile.png
+        run: npx playwright screenshot --browser chromium --viewport-size="390,844" --wait-for-timeout=2500 http://127.0.0.1:4173/saurabh-ai-portfolio/ /tmp/portfolio-mobile.png
       - name: Upload local preview artifact
         uses: actions/upload-artifact@v4
         with:
@@ -71,3 +71,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
