@@ -8,7 +8,8 @@
 
 <p>
   <a href="https://github.com/saurabhjaju2418">GitHub</a> ·
-  <a href="https://www.linkedin.com/">LinkedIn</a>
+  <a href="https://ae.linkedin.com/in/saurabhjaju">LinkedIn</a> ·
+  <a href="https://saurabh-ai-portfolio.pages.dev/">Live portfolio</a>
 </p>
 
 </div>
@@ -22,8 +23,7 @@
 | Phase | Status |
 |---|---|
 | 0 — Reference & Discovery | ✅ PASS |
-| 1 — Foundation | ⛔ BLOCKED — production build verification pending |
-| 2–16 | ⏳ Pending gated completion |
+| 1–16 | ✅ Shipped — live at https://saurabh-ai-portfolio.pages.dev/ |
 
 See [`docs/PHASE-GATES.md`](./docs/PHASE-GATES.md) for the live gate record.
 
@@ -67,11 +67,11 @@ The supplied visual reference has been reviewed and documented in [`docs/PHASE-0
 
 ## Featured Engineering Work
 
-- **XSD → Java → JSON Schema automation** — developer tooling for automating schema and class generation.
-- **AI / developer automation** — AI-assisted engineering workflows and repository tooling.
+- **Beacon** (live) — incident-operations console with AI-assisted triage and an MCP endpoint: https://beacon-ctm.pages.dev/
+- **VaultFind** (live) — local-first secure document intelligence; documents never leave the device: https://vaultfind.pages.dev/
+- **LeetCode Java Solutions** — 330 original Java 21 solutions, Blind 75 complete, all Accepted.
 - **WASOLA / API modernization** — enterprise API and integration engineering in an aviation environment.
-- **Jarvis** — intelligent assistant experimentation where sufficient project information is available.
-- **WhatsApp Business Assistant** — conversational automation experimentation where sufficient project information is available.
+- **XSD → Java → JSON Schema automation** — developer tooling for automating schema and class generation.
 
 No invented metrics, credentials or achievements are intentionally introduced.
 
