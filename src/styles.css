@@ -34,3 +34,51 @@
 .hero-meta{font-size:10px}
 .chip-list span{font-size:10px}
 @media(max-width:800px){.nav-links a{padding:14px 6px;min-height:44px;display:flex;align-items:center}}
+
+/* UX pass: pulse confirmation, in-place expand, blur crossfade, rubberband
+   press-release, mask reveal, stage focus, 48px targets, collapsed detail
+   (Hick), sub-400ms feedback. No drag surface exists on this page, so the
+   rubberband is the elastic release after a press, not a forced drag strip. */
+:root{--spring:cubic-bezier(.34,1.56,.64,1)}
+.brand,.nav-links a{display:inline-flex;align-items:center;min-height:48px}
+.nav-links a{padding:0 8px}
+.menu{min-width:48px;min-height:48px;cursor:pointer}
+.button,.contact-links a,.project-link{min-height:48px}
+.skip-link{min-height:48px;display:inline-flex;align-items:center}
+.lab-node{min-height:48px;opacity:.62;transition:transform .28s var(--spring),opacity .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease}
+.lab-node:hover{opacity:1}
+.lab-node.active{opacity:1;transform:translateY(-3px) scale(1.04)}
+.lab-detail{animation:blur-crossfade .32s var(--ease) both}
+@keyframes blur-crossfade{from{opacity:0;filter:blur(8px);transform:translateY(6px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+.section.reveal .container{opacity:.25;filter:blur(8px);clip-path:inset(0 0 12% 0);transition:opacity .38s var(--ease),filter .38s var(--ease),clip-path .38s var(--ease)}
+.section.reveal.is-visible .container{opacity:1;filter:blur(0);clip-path:inset(0 0 0 0)}
+.project-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.project-toggle,.copy-email{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--text);font-size:11px;font-weight:700;cursor:pointer;transition:transform .28s var(--spring),border-color .18s ease,color .18s ease,background .18s ease}
+.project-toggle:hover,.copy-email:hover{border-color:rgba(200,255,61,.55);color:var(--accent)}
+.project-toggle span{font-size:15px;line-height:1;color:var(--accent)}
+.project-detail{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .34s var(--ease),opacity .24s ease,visibility 0s linear .34s}
+.project-detail>div{overflow:hidden;min-height:0}
+.project-detail p{margin:14px 0 2px;padding:14px 16px;border-left:2px solid var(--accent);background:rgba(200,255,61,.04);max-width:720px}
+.project.is-open .project-detail{grid-template-rows:1fr;visibility:visible;opacity:1;transition:grid-template-rows .34s var(--ease),opacity .24s ease}
+.project.is-open{padding-left:10px;background:linear-gradient(90deg,rgba(200,255,61,.035),transparent)}
+.copy-email.is-copied{border-color:var(--accent);color:var(--accent);animation:pulse-confirm .38s var(--ease)}
+@keyframes pulse-confirm{0%{box-shadow:0 0 0 0 rgba(200,255,61,.45);transform:scale(.96)}55%{transform:scale(1.05)}100%{box-shadow:0 0 0 14px rgba(200,255,61,0);transform:scale(1)}}
+.button,.contact-links a,.project-link,.nav-links a{transition:transform .28s var(--spring),color .18s ease,border-color .18s ease,background .18s ease}
+.button:active,.contact-links a:active,.project-toggle:active,.copy-email:active,.lab-node:active,.menu:active{transform:scale(.96);transition-duration:.08s}
+@media(max-width:800px){.nav-links a{min-height:48px;padding:0 10px}}
+@media print{.section.reveal .container{opacity:1;filter:none;clip-path:none}.project-detail{grid-template-rows:1fr;visibility:visible;opacity:1}}
+@media(prefers-reduced-motion:reduce){.section.reveal .container{opacity:1;filter:none;clip-path:none;transition:none}.lab-detail,.copy-email.is-copied{animation:none}.lab-node{opacity:1}.project-detail{transition:none}}
+
+/* Standing UX rules: consistent primary position, fix-explaining errors,
+   unmistakable selected states, readable line lengths. */
+.nav-links a{position:relative;font-weight:600}
+.nav-links a.is-current{color:#fff;font-weight:800}
+.nav-links a.is-current::after{content:"";position:absolute;left:8px;right:8px;bottom:6px;height:2px;border-radius:2px;background:var(--accent)}
+.lab-node{display:inline-flex;align-items:center;gap:6px}
+.lab-node.active{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--accent);border-width:2px}
+.lab-check{color:var(--accent);flex:none}
+.hero-actions .button.primary{order:-1}
+.copy-status{flex-basis:100%;font-size:12px;line-height:1.5;color:#c9ccc4;max-width:42ch}
+.copy-status:empty{display:none}
+.lead,.hero-copy,.project p,.lab-detail p,.contact-big,.build-log p{max-width:62ch}
+.focus-card p,.capability p,.timeline small{max-width:46ch}
