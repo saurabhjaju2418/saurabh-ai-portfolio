@@ -112,3 +112,9 @@ html[data-theme="day"] .lab-card{background:#fff}
 html[data-theme="day"] .contact-big{color:#101208!important}
 [dir="rtl"] .hero-actions,[dir="rtl"] .hero-controls{flex-direction:row-reverse}
 @media(prefers-reduced-motion:reduce){.ticker-track,.grad,.rotating{animation:none}}
+
+/* Original particle intro hero: canvas fly-in + drift network, no library */
+.particle-hero{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.85}
+.hero-inner,.hero-scroll{z-index:1}
+@media(max-width:520px){.particle-hero{opacity:.6}}
+@media(prefers-reduced-motion:reduce){.particle-hero{opacity:.45}}

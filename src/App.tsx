@@ -45,6 +45,72 @@ function Proof(){const yrs=useCountUp(10);const apps=useCountUp(2);const lc=useC
 function Ticker(){const items=['JAVA','SPRING BOOT','AI AGENTS','MCP','GENAI','RAG','KUBERNETES','MICROSERVICES','DUBAI','CODEWITHJAZZ'];const row=[...items,...items];return <div className="ticker" aria-hidden="true"><div className="ticker-track">{row.map((x,i)=><span key={i}>{x} ✦</span>)}</div></div>}
 function ScrollProgress(){const [w,setW]=useState(0);useEffect(()=>{const f=()=>{const h=document.documentElement;setW(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)};f();addEventListener('scroll',f,{passive:true});return()=>removeEventListener('scroll',f)},[]);return <div className="scroll-progress" style={{width:`${w}%`}} aria-hidden="true"/>}
 
+function ParticleHero({theme}:{theme:Theme}){
+  const ref=useRef<HTMLCanvasElement>(null);
+  useEffect(()=>{
+    const canvas=ref.current; if(!canvas) return;
+    const ctx=canvas.getContext('2d'); if(!ctx) return;
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const day=theme==='day'||(theme==='system'&&matchMedia('(prefers-color-scheme: light)').matches);
+    const colors=day?['106,143,0','217,95,0','70,90,40']:['200,255,61','255,121,0','245,245,242'];
+    let w=0,h=0,raf=0,running=true,visible=true;
+    type P={x:number;y:number;sx:number;sy:number;vx:number;vy:number;r:number;c:string};
+    let pts:P[]=[];
+    const mouse={x:-9999,y:-9999};
+    const seed=()=>{
+      const rect=canvas.getBoundingClientRect(); const dpr=Math.min(1.5,window.devicePixelRatio||1);
+      w=rect.width; h=rect.height; canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      const count=Math.min(90,Math.max(36,Math.round(w*h/18000)));
+      pts=Array.from({length:count},(_,i)=>{
+        const x=Math.random()*w, y=Math.random()*h;
+        // Intro: particles fly in from the nearest edge, then settle into drift.
+        const edge=i%4;
+        const sx=edge===0?-20:edge===1?w+20:x, sy=edge===2?-20:edge===3?h+20:y;
+        return {x,y,sx,sy,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+.7,c:colors[i%colors.length]};
+      });
+    };
+    const t0=performance.now();
+    const draw=(now:number)=>{
+      ctx.clearRect(0,0,w,h);
+      const intro=reduced?1:Math.min(1,(now-t0)/1300);
+      const ease=1-Math.pow(1-intro,3);
+      for(const p of pts){
+        if(!reduced&&intro>=1){
+          p.x+=p.vx; p.y+=p.vy;
+          const dx=p.x-mouse.x, dy=p.y-mouse.y, d2=dx*dx+dy*dy;
+          if(d2<14400&&d2>0.01){const d=Math.sqrt(d2);p.x+=dx/d*1.4;p.y+=dy/d*1.4;}
+          if(p.x<0||p.x>w)p.vx*=-1; if(p.y<0||p.y>h)p.vy*=-1;
+          p.x=Math.max(0,Math.min(w,p.x)); p.y=Math.max(0,Math.min(h,p.y));
+        }
+        const x=p.sx+(p.x-p.sx)*ease, y=p.sy+(p.y-p.sy)*ease;
+        ctx.beginPath(); ctx.arc(x,y,p.r,0,Math.PI*2);
+        ctx.fillStyle=`rgba(${p.c},${day?.55:.8})`; ctx.fill();
+        (p as P&{dx:number;dy:number}).dx=x; (p as P&{dx:number;dy:number}).dy=y;
+      }
+      ctx.lineWidth=1;
+      for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+        const a=pts[i] as P&{dx:number;dy:number}, b=pts[j] as P&{dx:number;dy:number};
+        const dx=a.dx-b.dx, dy=a.dy-b.dy, d2=dx*dx+dy*dy;
+        if(d2<12100){ctx.strokeStyle=`rgba(${day?'106,143,0':'200,255,61'},${(1-d2/12100)*(day?.18:.22)*ease})`;ctx.beginPath();ctx.moveTo(a.dx,a.dy);ctx.lineTo(b.dx,b.dy);ctx.stroke();}
+      }
+      if(running&&visible&&!reduced) raf=requestAnimationFrame(draw);
+    };
+    const onMove=(e:PointerEvent)=>{const r=canvas.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;};
+    const onLeave=()=>{mouse.x=-9999;mouse.y=-9999;};
+    const io=new IntersectionObserver(es=>{visible=es.some(e=>e.isIntersecting);if(visible&&running&&!reduced){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);}},{threshold:0.02});
+    io.observe(canvas);
+    const onVis=()=>{if(document.hidden){cancelAnimationFrame(raf);}else if(visible&&running&&!reduced){raf=requestAnimationFrame(draw);}};
+    seed(); raf=requestAnimationFrame(draw);
+    const ro=new ResizeObserver(()=>{seed();if(reduced)draw(performance.now());});
+    ro.observe(canvas);
+    window.addEventListener('pointermove',onMove,{passive:true});
+    document.addEventListener('pointerleave',onLeave);
+    document.addEventListener('visibilitychange',onVis);
+    return ()=>{running=false;cancelAnimationFrame(raf);io.disconnect();ro.disconnect();window.removeEventListener('pointermove',onMove);document.removeEventListener('pointerleave',onLeave);document.removeEventListener('visibilitychange',onVis);};
+  },[theme]);
+  return <canvas ref={ref} className="particle-hero" aria-hidden="true"/>;
+}
 function Nav(){const [open,setOpen]=useState(false);const [current,setCurrent]=useState('');useEffect(()=>{const f=(e:KeyboardEvent)=>{if(e.key==='Escape')setOpen(false)};window.addEventListener('keydown',f);return()=>window.removeEventListener('keydown',f)},[]);useEffect(()=>{if(typeof IntersectionObserver==='undefined')return;const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)setCurrent(`#${e.target.id}`)})},{rootMargin:'-40% 0px -55% 0px'});navItems.forEach(([,href])=>{const el=document.querySelector(href);if(el)io.observe(el)});return()=>io.disconnect()},[]);return <header className="nav-wrap"><nav className="nav" aria-label="Primary"><a className="brand" href="#top">SJ<span>/</span>AI</a><div id="primary-nav" className={`nav-links ${open?'is-open':''}`}>{navItems.map(([label,href])=><a key={href} href={href} aria-current={current===href?'true':undefined} className={current===href?'is-current':''} onClick={()=>setOpen(false)}>{label}</a>)}</div><button className="menu" aria-label={open?'Close navigation':'Open navigation'} aria-expanded={open} aria-controls="primary-nav" onClick={()=>setOpen(v=>!v)}>{open?<X size={20}/>:<Menu size={20}/>}</button></nav></header>}
 function Section({id,kicker,title,children,number}:{id:string;kicker:string;title:string;children:ReactNode;number?:string}){const ref=useRef<HTMLElement>(null);const [visible,setVisible]=useState(false);useEffect(()=>{const el=ref.current;if(!el||typeof IntersectionObserver==='undefined'){setVisible(true);return}const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){setVisible(true);io.disconnect()}},{threshold:0.06,rootMargin:'0px 0px -6% 0px'});io.observe(el);return()=>io.disconnect()},[]);return <section ref={ref} id={id} className={`section reveal ${visible?'is-visible':''}`}><div className="container"><div className="section-head"><p className="kicker">{kicker}</p>{number&&<span className="section-number">{number}</span>}</div><h2>{title}</h2>{children}</div></section>}
 function ProjectItem({project}:{project:(typeof projects)[number]}){const [open,setOpen]=useState(false);const detailId=`project-detail-${project.number}`;return <article className={`project ${open?'is-open':''}`}><div className="project-number">{project.number}</div><div><p className="project-tag">{project.tag}</p><h3>{project.title}</h3><p>{project.text}</p><div className="chip-list">{project.chips.map(chip=><span key={chip}>{chip}</span>)}</div><div className="project-actions"><button type="button" className="project-toggle" aria-expanded={open} aria-controls={detailId} onClick={()=>setOpen(v=>!v)}>{open?'Hide details':'Details'}<span aria-hidden="true">{open?'−':'+'}</span></button>{project.href&&<a className="project-link" href={project.href} target="_blank" rel="noreferrer">{project.linkLabel}</a>}</div><div id={detailId} className="project-detail" aria-hidden={!open}><div><p>{project.detail}</p></div></div></div><ArrowDownRight className="project-arrow" size={22}/></article>}
@@ -59,7 +125,7 @@ function App(){
   useEffect(()=>{if('scrollRestoration' in history)history.scrollRestoration='auto'},[]);
   const activeIndex=useMemo(()=>labNodes.indexOf(activeNode),[activeNode]);
   return <div id="top"><ScrollProgress/><a className="skip-link" href="#main">Skip to content</a><Nav/><main id="main">
-    <section className="hero" onMouseMove={e=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--mx',`${e.clientX-r.left}px`);e.currentTarget.style.setProperty('--my',`${e.clientY-r.top}px`)}}><div className="hero-grid" aria-hidden="true"/><div className="hero-glow"/><div className="hero-spot" aria-hidden="true"/><div className="container hero-inner"><div className="hero-controls"><label>🌐 <select aria-label="Language / भाषा / اللغة" value={lang} onChange={e=>setLang(e.target.value as Lang)}><option value="en">English</option><option value="hi">हिंदी</option><option value="ar">العربية</option></select></label><div className="theme-switch" role="group" aria-label="Theme">{(['dark','system','day'] as Theme[]).map(x=><button key={x} aria-pressed={theme===x} className={theme===x?'sel':''} onClick={()=>setTheme(x)}>{theme===x?'✓ ':''}{x==='dark'?'Dark':x==='system'?'System':'Day'}</button>)}</div></div><p className="eyebrow">{t.eyebrow}</p><h1>{t.h1a}<span className="grad">{t.h1b}</span><br/>{t.h1c}</h1><p className="hero-role">I build with <RotatingRole/></p><p className="hero-copy">{t.hero}</p><div className="hero-actions"><a className="button primary" href="#work">{t.work} <ArrowDownRight size={18}/></a><a className="button ghost" href="#lab">{t.lab}</a></div><Proof/><div className="hero-meta"><span>JAVA / CLOUD / AI / AGENTS</span><span>01 — ENGINEERING × INTELLIGENCE</span></div></div><div className="hero-scroll" aria-hidden="true"><span/>SCROLL TO EXPLORE</div></section><Ticker/>
+    <section className="hero" onMouseMove={e=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--mx',`${e.clientX-r.left}px`);e.currentTarget.style.setProperty('--my',`${e.clientY-r.top}px`)}}><div className="hero-grid" aria-hidden="true"/><ParticleHero theme={theme}/><div className="hero-glow"/><div className="hero-spot" aria-hidden="true"/><div className="container hero-inner"><div className="hero-controls"><label>🌐 <select aria-label="Language / भाषा / اللغة" value={lang} onChange={e=>setLang(e.target.value as Lang)}><option value="en">English</option><option value="hi">हिंदी</option><option value="ar">العربية</option></select></label><div className="theme-switch" role="group" aria-label="Theme">{(['dark','system','day'] as Theme[]).map(x=><button key={x} aria-pressed={theme===x} className={theme===x?'sel':''} onClick={()=>setTheme(x)}>{theme===x?'✓ ':''}{x==='dark'?'Dark':x==='system'?'System':'Day'}</button>)}</div></div><p className="eyebrow">{t.eyebrow}</p><h1>{t.h1a}<span className="grad">{t.h1b}</span><br/>{t.h1c}</h1><p className="hero-role">I build with <RotatingRole/></p><p className="hero-copy">{t.hero}</p><div className="hero-actions"><a className="button primary" href="#work">{t.work} <ArrowDownRight size={18}/></a><a className="button ghost" href="#lab">{t.lab}</a></div><Proof/><div className="hero-meta"><span>JAVA / CLOUD / AI / AGENTS</span><span>01 — ENGINEERING × INTELLIGENCE</span></div></div><div className="hero-scroll" aria-hidden="true"><span/>SCROLL TO EXPLORE</div></section><Ticker/>
     <Section id="about" kicker="01 / ENGINEERING EVOLUTION" number="01" title="From distributed systems to intelligent systems."><p className="lead">A production engineering foundation is the starting point for AI engineering: APIs, distributed systems, cloud delivery, automation and the discipline to make intelligent systems observable, testable and reliable.</p><div className="focus-grid">{[['Software Engineering','Java · Spring Boot · Microservices · APIs',Code2],['Cloud & DevOps','Docker · Kubernetes · CI/CD · Cloud',Cloud],['AI Engineering','GenAI · LLMs · RAG · Agentic AI',Bot],['Intelligent Systems','Automation · Evaluation · Developer tooling',Network]].map(([title,text,Icon])=><article className="focus-card" key={title as string}><Icon size={22}/><h3>{title as string}</h3><p>{text as string}</p></article>)}</div><div className="evolution"><div className="evolution-line"/>{timeline.map(([n,title,text])=><div className="evolution-item lit" key={n}><span>{n}</span><div><b>{title}</b><small>{text}</small></div></div>)}</div></Section>
     <Section id="lab" kicker="02 / AI ENGINEERING LAB" number="02" title="Systems, not slogans."><div className="lab-card"><div className="lab-orbit orbit-one"/><div className="lab-orbit orbit-two"/><div className="lab-flow">{labNodes.map((node,i)=><div key={node} className="flow-unit"><button className={`lab-node ${activeNode===node?'active':''}`} onClick={()=>setActiveNode(node)} aria-pressed={activeNode===node} aria-label={`Inspect ${node} node`}><span>{String(i+1).padStart(2,'0')}</span>{node}{activeNode===node&&<Check size={14} aria-hidden="true" className="lab-check"/>}</button>{i<labNodes.length-1&&<div className={`flow-line ${i<activeIndex?'active':''}`}><i/></div>}</div>)}</div><div className="lab-detail" key={activeNode}><span>ACTIVE NODE / {activeNode.toUpperCase()}</span><p>{activeNode==='User'?'Intent enters the system and becomes an explicit task.':activeNode==='Agent'?'The agent interprets intent and decides which capabilities are needed.':activeNode==='Planner'?'Planning decomposes the goal into executable steps.':activeNode==='LLM'?'The model reasons over instructions, context and available tools.':activeNode==='Tools'?'External tools provide real-world actions and enterprise context.':activeNode==='Execution'?'The system executes actions with observable state and controlled side effects.':activeNode==='Evaluation'?'Outputs are checked against deterministic and AI-assisted quality gates.':'A usable result is returned to the user with the relevant context.'}</p></div></div></Section>
     <Section id="capabilities" kicker="03 / AI CAPABILITIES" number="03" title="A practical AI engineering surface area."><div className="capability-grid">{capabilities.map(([title,text,Icon],i)=><article className="capability" key={title}><div className="cap-top"><Icon size={19}/><span>AI / {String(i+1).padStart(2,'0')}</span></div><h3>{title}</h3><p>{text}</p></article>)}</div></Section>
