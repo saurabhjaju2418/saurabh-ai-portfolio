@@ -63,14 +63,14 @@ test.describe('portfolio quality gates', () => {
     await page.goto('/');
     await expect(page.locator('html[lang="en"]')).toHaveCount(1);
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('h2')).toHaveCount(9);
+    await expect(page.locator('h2')).toHaveCount(10);
     await expect(page.locator('a[href^="mailto:"]')).toHaveCount(1);
-    await expect(page.locator('a[target="_blank"][rel="noreferrer"]')).toHaveCount(8);
+    await expect(page.locator('a[target="_blank"][rel="noreferrer"]')).toHaveCount(11);
     // QA pass: skip link, pressed state, live-evidence links (no dead repos)
     await expect(page.getByRole('link', { name: 'Skip to content' })).toHaveCount(1);
     await expect(page.getByRole('button', { name: /Inspect Agent node/i })).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('a[href="https://beacon-ctm.pages.dev/"]')).toHaveCount(2);
-    await expect(page.locator('a[href="https://vaultfind.pages.dev/"]')).toHaveCount(2);
+    await expect(page.locator('a[href="https://beacon-ctm.pages.dev/"]')).toHaveCount(3);
+    await expect(page.locator('a[href="https://vaultfind.pages.dev/"]')).toHaveCount(3);
     await expect(page.getByText('330', { exact: false }).first()).toBeVisible();
   });
 
@@ -91,4 +91,17 @@ test.describe('portfolio quality gates', () => {
     expect(sitemap.ok() || sitemapProjectPath.ok()).toBeTruthy();
   });
 
+});
+
+test('eye-catchy sections: diagrams, lab progress, i18n headings, day theme', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.capability .mini-flow')).toHaveCount(8);
+  await expect(page.locator('.evolution-item .icon-tile')).toHaveCount(9);
+  await expect(page.locator('.lab-node .lab-node-icon')).toHaveCount(8);
+  await page.getByRole('button', { name: /Inspect Evaluation node/i }).click();
+  await expect(page.getByText('Step 7 of 8')).toBeVisible();
+  await page.getByLabel(/Language/).selectOption('hi');
+  await expect(page.getByRole('heading', { name: /सिस्टम, सिर्फ़ नारे नहीं/ })).toBeVisible();
+  await page.getByRole('button', { name: /Day/ }).click();
+  await expect(page.locator('html[data-theme="day"]')).toHaveCount(1);
 });
