@@ -65,12 +65,12 @@ test.describe('portfolio quality gates', () => {
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('h2')).toHaveCount(9);
     await expect(page.locator('a[href^="mailto:"]')).toHaveCount(1);
-    await expect(page.locator('a[target="_blank"][rel="noreferrer"]')).toHaveCount(5);
+    await expect(page.locator('a[target="_blank"][rel="noreferrer"]')).toHaveCount(8);
     // QA pass: skip link, pressed state, live-evidence links (no dead repos)
     await expect(page.getByRole('link', { name: 'Skip to content' })).toHaveCount(1);
     await expect(page.getByRole('button', { name: /Inspect Agent node/i })).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('a[href="https://beacon-ctm.pages.dev/"]')).toHaveCount(1);
-    await expect(page.locator('a[href="https://vaultfind.pages.dev/"]')).toHaveCount(1);
+    await expect(page.locator('a[href="https://beacon-ctm.pages.dev/"]')).toHaveCount(2);
+    await expect(page.locator('a[href="https://vaultfind.pages.dev/"]')).toHaveCount(2);
     await expect(page.getByText('330', { exact: false }).first()).toBeVisible();
   });
 

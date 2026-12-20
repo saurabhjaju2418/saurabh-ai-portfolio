@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('portfolio loads and primary navigation works', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: /Building intelligent systems/i })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /SAURABH JAJU/i })).toBeVisible();
   await expect(page.getByText('Saurabh Jaju', { exact: false }).first()).toBeVisible();
   await page.getByRole('link', { name: 'AI Lab', exact: true }).click();
   await expect(page.locator('#lab')).toBeVisible();
