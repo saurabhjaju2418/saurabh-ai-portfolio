@@ -1,0 +1,45 @@
+# Ready-to-use CI workflow for Saurabh AI Portfolio.
+# WHY IS THIS IN docs/ci/ AND NOT .github/workflows/?
+# The Muse GitHub App cannot push files under .github/workflows/ via the API.
+# To enable CI, copy this file yourself (one time):
+#   mkdir -p .github/workflows && cp docs/ci/docker-ci.yml .github/workflows/docker-ci.yml
+# then commit and push. No secrets are needed; nothing is deployed by CI.
+# Live deploy stays Cloudflare Pages. CI only checks: build/test + Docker image.
+# Note: this repo already has .github/workflows/ci.yml (build + Playwright).
+# This file only ADDS the Docker build check — copy it as docker-ci.yml,
+# do not overwrite the existing ci.yml.
+name: CI (build, test, docker)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Production build
+        run: npm run build
+      - name: Build Docker image
+        run: docker build -t saurabh-ai-portfolio:ci .
+      - name: Run container and smoke-test it
+        run: |
+          docker run -d --name smoke -p 8080:8080 saurabh-ai-portfolio:ci
+          for i in $(seq 1 15); do curl -fsS http://127.0.0.1:8080/healthz && break || sleep 1; done
+          curl -fsS http://127.0.0.1:8080/healthz && curl -fsS http://127.0.0.1:8080/ | grep -qi "<title>"
+          docker rm -f smoke
