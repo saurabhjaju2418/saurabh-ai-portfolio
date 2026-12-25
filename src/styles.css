@@ -378,3 +378,10 @@ html[data-theme="day"] .brand .brand-mark,html[data-theme="day"] .footer .brand-
 .timeline .icon-tile{margin-bottom:16px}
 .lab-progress{width:min(760px,100%)}
 main .icon-tile{color:var(--accent)}
+
+/* Plain-English project flow summary (non-techy readers) */
+.plain-flow{max-width:720px;margin:4px 0 16px;padding:14px 16px;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:10px;background:rgba(200,255,61,.04)}
+.plain-flow p{margin:0 0 8px;font-size:14px}
+.plain-flow .plain-title{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.plain-flow ol{margin:0 0 8px;padding-left:20px;font-size:14px;line-height:1.55}
+html[data-theme="day"] .plain-flow{background:#f4f5f8}
