@@ -25,11 +25,13 @@ const stack = [
   ['Developer AI',['GitLab Duo','Claude Code','AI coding workflows','Test generation','Repository automation'],Sparkles],
 ] as const;
 const projects = [
-  {number:'01',title:'Beacon — Incident Ops Console',Icon:Bot,tag:'LIVE · AI ENGINEERING',text:'Live incident-operations console with AI-assisted triage and an MCP endpoint, built as a production-minded agentic system with observable state and controlled side effects.',chips:['Agentic AI','MCP','AI Triage','React'],href:'https://beacon-ctm.pages.dev/',linkLabel:'Open live app ↗',detail:'What to look at: the AI-assisted triage flow, observable incident state, and the MCP endpoint surface.'},
-  {number:'02',title:'VaultFind — Secure Document Intelligence',Icon:ShieldCheck,tag:'LIVE · LOCAL-FIRST AI',text:'Private document vault where documents never leave the user device: on-device intelligence, 20 languages with a mother-tongue picker, and Dark / System / Day themes.',chips:['Local-first','Privacy','i18n','React'],href:'https://vaultfind.pages.dev/',linkLabel:'Open live app ↗',detail:'What to look at: the mother-tongue picker, Dark / System / Day themes, and the local-first privacy model.'},
-  {number:'03',title:'LeetCode Java Solutions',Icon:Code2,tag:'OPEN SOURCE · JAVA 21',text:'330 original Java 21 solutions, Blind 75 complete, every solution Accepted — with time/space complexity documented per problem. No copied problem statements.',chips:['Java 21','Algorithms','330 Accepted'],href:'https://github.com/saurabhjaju2418/leetcode-java-solutions',linkLabel:'Open repository ↗',detail:'What to look at: per-problem time and space complexity notes alongside each original Java 21 solution.'},
-  {number:'04',title:'WASOLA / API Modernization',Icon:Network,tag:'ENTERPRISE AVIATION',text:'Enterprise API and integration engineering across aviation workflows, modernizing API contracts and delivery patterns while connecting cloud services with established systems.',chips:['Java','APIs','Kong','Mainframe','Cloud'],href:null,linkLabel:null,detail:'Focus: API contracts and delivery patterns that connect cloud services with established enterprise systems.'},
-  {number:'05',title:'XSD → Java → JSON Schema',Icon:Workflow,tag:'DEVELOPER AUTOMATION',text:'Automated the model-generation workflow from XSD inputs into Java classes and JSON Schema, with Jackson, OpenAPI and validation annotations as part of a production-oriented toolchain.',chips:['Java','XSD','JSON Schema','Jackson','OpenAPI'],href:null,linkLabel:null,detail:'Focus: generated Java classes and JSON Schema with Jackson, OpenAPI and validation annotations in one toolchain.'},
+  {number:'01',title:'Beacon — Incident Ops Console',Icon:Bot,tag:'LIVE · GLASS · /api/v1',text:'Live liquid-glass incident-operations console with AI-assisted triage and an MCP endpoint. APIs are versioned under /api/v1 in the repository, with /api kept as a backward-compatible alias; observable state and controlled side effects throughout.',chips:['Liquid Glass','/api/v1','MCP','AI Triage'],href:'https://beacon-ctm.pages.dev/',linkLabel:'Open live app ↗',detail:'What to look at: the liquid-glass console, AI-assisted triage flow, observable incident state, MCP endpoint surface, and the versioned /api/v1 API.'},
+  {number:'02',title:'VaultFind — Secure Document Intelligence',Icon:ShieldCheck,tag:'LIVE · GLASS · LOCAL-FIRST',text:'Live liquid-glass private document vault where documents never leave the user device: on-device intelligence, 20 languages with a mother-tongue picker, and Dark / System / Day themes.',chips:['Liquid Glass','Local-first','Privacy','i18n'],href:'https://vaultfind.pages.dev/',linkLabel:'Open live app ↗',detail:'What to look at: the liquid-glass interface, mother-tongue picker, Dark / System / Day themes, and the local-first privacy model.'},
+  {number:'03',title:'Resilient Order Fulfillment',Icon:Boxes,tag:'BUILDING · PHASE A+B · NOT LIVE',text:'Building Phase A+B is pushed to GitHub — not live yet. Idempotent /api/v1 orders with a transactional outbox, lifecycle and cancel rules, role checks, tests, and a liquid-glass console in sample/live mode.',chips:['Building','Phase A+B','/api/v1','Outbox','Glass'],href:'https://github.com/saurabhjaju2418/resilient-order-fulfillment',linkLabel:'Open repository ↗',detail:'Status: Phase A+B is in the repository (bf32bef); deployment is not live yet, so there is no live demo link until it is.'},
+  {number:'04',title:'Progressive Delivery Control Plane',Icon:Rocket,tag:'BUILDING · PHASE A+B · NOT LIVE',text:'Building Phase A+B is pushed to GitHub — not live yet. /api/v1 releases with policy thresholds, an approval gate, pause/resume/approve/rollback, immutable history, tests, and a liquid-glass release console.',chips:['Building','Phase A+B','/api/v1','Canary','Glass'],href:'https://github.com/saurabhjaju2418/progressive-delivery-control-plane',linkLabel:'Open repository ↗',detail:'Status: Phase A+B is in the repository (91ecfb1); deployment is not live yet, so there is no live demo link until it is.'},
+  {number:'05',title:'LeetCode Java Solutions',Icon:Code2,tag:'OPEN SOURCE · JAVA 21',text:'330 original Java 21 solutions, Blind 75 complete, every solution Accepted — with time/space complexity documented per problem. No copied problem statements.',chips:['Java 21','Algorithms','330 Accepted'],href:'https://github.com/saurabhjaju2418/leetcode-java-solutions',linkLabel:'Open repository ↗',detail:'What to look at: per-problem time and space complexity notes alongside each original Java 21 solution.'},
+  {number:'06',title:'Enterprise MCP Gateway / API Modernization',Icon:Network,tag:'ENTERPRISE APIS',text:'Enterprise API and integration engineering across large-scale workflows, modernizing API contracts and delivery patterns while connecting cloud services with established systems.',chips:['Java','APIs','Kong','Mainframe','Cloud'],href:null,linkLabel:null,detail:'Focus: API contracts and delivery patterns that connect cloud services with established enterprise systems.'},
+  {number:'07',title:'XSD → Java → JSON Schema',Icon:Workflow,tag:'DEVELOPER AUTOMATION',text:'Automated the model-generation workflow from XSD inputs into Java classes and JSON Schema, with Jackson, OpenAPI and validation annotations as part of a production-oriented toolchain.',chips:['Java','XSD','JSON Schema','Jackson','OpenAPI'],href:null,linkLabel:null,detail:'Focus: generated Java classes and JSON Schema with Jackson, OpenAPI and validation annotations in one toolchain.'},
 ];
 const timeline = [
   ['01','Java','Production software engineering foundation',Coffee],['02','Microservices','Distributed systems and service architecture',Boxes],['03','APIs','Contracts, integration and API economy',PlugZap],['04','Cloud','Containerized delivery and cloud platforms',Cloud],['05','DevOps','CI/CD, testing and developer productivity',GitBranch],['06','Automation','Engineering workflows and reusable tooling',Workflow],['07','GenAI','LLM applications and AI-assisted development',Sparkles],['08','Agentic AI','Agents, tools, planning and evaluation',Bot],['09','AI Engineering','Production-minded intelligent systems',BrainCircuit],
@@ -129,10 +131,10 @@ function ParticleHero({theme}:{theme:Theme}){
 }
 
 const trailItems=[
- {title:'Beacon',meta:'AI incident console · Live',Icon:Bot,href:'https://beacon-ctm.pages.dev/'},
- {title:'VaultFind',meta:'Private document vault · Live',Icon:ShieldCheck,href:'https://vaultfind.pages.dev/'},
+ {title:'Beacon',meta:'AI incident console · Live · Glass · /api/v1',Icon:Bot,href:'https://beacon-ctm.pages.dev/'},
+ {title:'VaultFind',meta:'Private document vault · Live · Glass',Icon:ShieldCheck,href:'https://vaultfind.pages.dev/'},
  {title:'330 LeetCode',meta:'Java solutions · Accepted',Icon:Code2,href:'https://github.com/saurabhjaju2418/leetcode-java-solutions'},
- {title:'WASOLA MCP',meta:'Enterprise gateway · Building',Icon:Network,href:'#lab'},
+ {title:'Enterprise MCP Gateway',meta:'Enterprise gateway · Building',Icon:Network,href:'#lab'},
 ] as const;
 type TrailCard={id:number;index:number;x:number;y:number;tilt:number};
 /* Original cursor-trail hero layer: project cards spill behind the pointer.
@@ -222,10 +224,12 @@ function CursorReveal(){
 }
 
 const galleryItems=[
- {title:'Beacon',tag:'AI INCIDENT OPS',mark:'BC',tone:'lime',href:'https://beacon-ctm.pages.dev/'},
- {title:'VaultFind',tag:'LOCAL-FIRST PRIVACY',mark:'VF',tone:'orange',href:'https://vaultfind.pages.dev/'},
+ {title:'Beacon',tag:'LIVE · GLASS · /api/v1',mark:'BC',tone:'lime',href:'https://beacon-ctm.pages.dev/'},
+ {title:'VaultFind',tag:'LIVE · GLASS · LOCAL-FIRST',mark:'VF',tone:'orange',href:'https://vaultfind.pages.dev/'},
  {title:'330 Accepted',tag:'LEETCODE · JAVA 21',mark:'330',tone:'blue',href:'https://github.com/saurabhjaju2418/leetcode-java-solutions'},
- {title:'WASOLA',tag:'ENTERPRISE APIS',mark:'WA',tone:'violet',href:null},
+ {title:'Resilient Order Fulfillment',tag:'BUILDING · PHASE A+B · NOT LIVE',mark:'RO',tone:'blue',href:'https://github.com/saurabhjaju2418/resilient-order-fulfillment'},
+  {title:'Progressive Delivery',tag:'BUILDING · PHASE A+B · NOT LIVE',mark:'PD',tone:'violet',href:'https://github.com/saurabhjaju2418/progressive-delivery-control-plane'},
+  {title:'Enterprise MCP Gateway',tag:'ENTERPRISE APIS',mark:'EM',tone:'violet',href:null},
  {title:'Glass UI',tag:'54 COMPONENTS',mark:'GU',tone:'pink',href:null},
  {title:'CodeWithJazz',tag:'DAILY BUILDING IN PUBLIC',mark:'CJ',tone:'lime',href:null},
  {title:'MCP Gateway',tag:'HUMAN-APPROVED AGENTS',mark:'MCP',tone:'orange',href:null},

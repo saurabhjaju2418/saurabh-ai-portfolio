@@ -67,10 +67,12 @@ The supplied visual reference has been reviewed and documented in [`docs/PHASE-0
 
 ## Featured Engineering Work
 
-- **Beacon** (live) — incident-operations console with AI-assisted triage and an MCP endpoint: https://beacon-ctm.pages.dev/
-- **VaultFind** (live) — local-first secure document intelligence; documents never leave the device: https://vaultfind.pages.dev/
+- **Beacon** (**live, liquid glass**) — incident-operations console with AI-assisted triage and an MCP endpoint; APIs versioned under `/api/v1` in the repo with `/api` as a backward-compatible alias: https://beacon-ctm.pages.dev/
+- **VaultFind** (**live, liquid glass, local-first**) — secure document intelligence; documents never leave the device: https://vaultfind.pages.dev/
+- **Resilient Order Fulfillment** (**building — Phase A+B pushed `bf32bef`, not live yet**) — idempotent `/api/v1` orders, transactional outbox, tests and a liquid-glass console: https://github.com/saurabhjaju2418/resilient-order-fulfillment
+- **Progressive Delivery Control Plane** (**building — Phase A+B pushed `91ecfb1`, not live yet**) — `/api/v1` releases, policy thresholds, approval gate, rollback, tests and a liquid-glass release console: https://github.com/saurabhjaju2418/progressive-delivery-control-plane
 - **LeetCode Java Solutions** — 330 original Java 21 solutions, Blind 75 complete, all Accepted.
-- **WASOLA / API modernization** — enterprise API and integration engineering in an aviation environment.
+- **Enterprise MCP Gateway / API modernization** — enterprise API and integration engineering across large-scale workflows.
 - **XSD → Java → JSON Schema automation** — developer tooling for automating schema and class generation.
 
 No invented metrics, credentials or achievements are intentionally introduced.
