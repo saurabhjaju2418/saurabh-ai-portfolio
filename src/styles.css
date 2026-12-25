@@ -385,3 +385,70 @@ main .icon-tile{color:var(--accent)}
 .plain-flow .plain-title{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .plain-flow ol{margin:0 0 8px;padding-left:20px;font-size:14px;line-height:1.55}
 html[data-theme="day"] .plain-flow{background:#f4f5f8}
+/* JAZZ-GEMS v1 — glass gem accent selector (same 14 gems as Jazz UI Kit).
+   One gem at a time; Dark/Day/System stays separate. Accent only:
+   artwork/photo colours are never recoloured. */
+.gem-picker{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.gem-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 8px;
+  border-radius:999px;border:1.5px solid var(--gem-line,rgba(255,255,255,.28));
+  background:var(--gem-chip,rgba(255,255,255,.10));color:inherit;font:inherit;font-weight:600;
+  cursor:pointer;-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45);transition:border-color .2s ease-out,transform .2s ease-out}
+.gem-btn:hover{transform:translateY(-1px)}
+.gem-btn:focus-visible{outline:3px solid var(--gem-accent,#f59e0b);outline-offset:2px}
+.gem-btn[aria-pressed="true"]{border-color:var(--gem-accent,#f59e0b);
+  box-shadow:inset 0 0 0 1.5px var(--gem-accent,#f59e0b),inset 0 1px 0 rgba(255,255,255,.5);font-weight:800}
+.gem-dot{width:22px;height:22px;flex:none;border-radius:7px;transform:rotate(45deg) scale(.82);
+  border:1px solid rgba(255,255,255,.65);
+  background:linear-gradient(135deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.25) 28%,transparent 45%),
+    conic-gradient(from 210deg,var(--gem-c,#f59e0b),color-mix(in srgb,var(--gem-c,#f59e0b) 55%,#000) 38%,
+    color-mix(in srgb,var(--gem-c,#f59e0b) 70%,#fff) 62%,var(--gem-c,#f59e0b));
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.8),inset 0 -3px 6px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.25)}
+.gem-check{display:none;font-weight:900}
+.gem-btn[aria-pressed="true"] .gem-check{display:inline}
+@media (prefers-reduced-motion:reduce){.gem-btn{transition:none}.gem-btn:hover{transform:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.gem-btn{background:var(--gem-chip-solid,#fff)}}
+@media (forced-colors:active){.gem-btn{background:Canvas;color:CanvasText;border:1px solid CanvasText;box-shadow:none}
+  .gem-btn[aria-pressed="true"]{outline:2px solid Highlight}}
+
+:root{--gem-line:rgba(255,255,255,.22);--gem-chip:rgba(255,255,255,.06);--gem-chip-solid:#0d100c;--gem-accent:var(--accent)}
+html[data-theme="day"]{--gem-line:rgba(0,0,0,.22);--gem-chip:rgba(255,255,255,.72);--gem-chip-solid:#ffffff}
+.gem-wrap{display:flex;flex-direction:column;gap:6px;flex:1 1 100%;min-width:0}
+.gem-wrap>span{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.gem-picker{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin;max-width:100%}
+.gem-btn{flex:none;color:var(--text)}
+html[data-gem]:not([data-gem="signature"]){--accent:var(--gem-accent);--accent-hot:var(--gem-strong);--orange:var(--gem-strong)}
+html[data-gem]:not([data-gem="signature"]) .button.primary{color:var(--gem-ink);box-shadow:0 0 30px color-mix(in srgb,var(--gem-accent) 22%,transparent)}
+html[data-gem]:not([data-gem="signature"]) .brand-mark{color:var(--gem-ink)}
+html[data-gem]:not([data-gem="signature"]) .status-dot{box-shadow:0 0 0 4px color-mix(in srgb,var(--gem-accent) 18%,transparent)}
+html[data-gem]:not([data-gem="signature"]) body{background:radial-gradient(80vw 45vw at 74% 13%,color-mix(in srgb,var(--gem-accent) 9%,transparent),transparent 60%),var(--bg)}
+html[data-theme="day"][data-gem]:not([data-gem="signature"]) .button.primary{color:#fff}
+html[data-theme="day"][data-gem]:not([data-gem="signature"]) .brand-mark{color:#fff}
+html[data-gem="amber"]{--gem-accent:#f59e0b;--gem-strong:#d97706;--gem-ink:#1a1206}
+html[data-theme="day"][data-gem="amber"]{--gem-accent:#b45309;--gem-strong:#b45309;--gem-ink:#ffffff}
+html[data-gem="ruby"]{--gem-accent:#e11d48;--gem-strong:#be123c;--gem-ink:#ffffff}
+html[data-theme="day"][data-gem="ruby"]{--gem-accent:#be123c;--gem-strong:#be123c;--gem-ink:#ffffff}
+html[data-gem="emerald"]{--gem-accent:#10b981;--gem-strong:#059669;--gem-ink:#04150e}
+html[data-theme="day"][data-gem="emerald"]{--gem-accent:#047857;--gem-strong:#047857;--gem-ink:#ffffff}
+html[data-gem="sapphire"]{--gem-accent:#3b82f6;--gem-strong:#2563eb;--gem-ink:#ffffff}
+html[data-theme="day"][data-gem="sapphire"]{--gem-accent:#1d4ed8;--gem-strong:#1d4ed8;--gem-ink:#ffffff}
+html[data-gem="amethyst"]{--gem-accent:#a855f7;--gem-strong:#9333ea;--gem-ink:#ffffff}
+html[data-theme="day"][data-gem="amethyst"]{--gem-accent:#7e22ce;--gem-strong:#7e22ce;--gem-ink:#ffffff}
+html[data-gem="topaz"]{--gem-accent:#f97316;--gem-strong:#ea580c;--gem-ink:#1c0e02}
+html[data-theme="day"][data-gem="topaz"]{--gem-accent:#c2410c;--gem-strong:#c2410c;--gem-ink:#ffffff}
+html[data-gem="aquamarine"]{--gem-accent:#14b8a6;--gem-strong:#0d9488;--gem-ink:#031816}
+html[data-theme="day"][data-gem="aquamarine"]{--gem-accent:#0f766e;--gem-strong:#0f766e;--gem-ink:#ffffff}
+html[data-gem="rose"]{--gem-accent:#f472b6;--gem-strong:#ec4899;--gem-ink:#20060f}
+html[data-theme="day"][data-gem="rose"]{--gem-accent:#be185d;--gem-strong:#be185d;--gem-ink:#ffffff}
+html[data-gem="onyx"]{--gem-accent:#e5e7eb;--gem-strong:#9ca3af;--gem-ink:#111111}
+html[data-theme="day"][data-gem="onyx"]{--gem-accent:#1f2430;--gem-strong:#1f2430;--gem-ink:#ffffff}
+html[data-gem="pearl"]{--gem-accent:#e7c98a;--gem-strong:#d4af5f;--gem-ink:#221806}
+html[data-theme="day"][data-gem="pearl"]{--gem-accent:#92600a;--gem-strong:#92600a;--gem-ink:#ffffff}
+html[data-gem="rubellite"]{--gem-accent:#ec1c6e;--gem-strong:#c2185b;--gem-ink:#ffffff}
+html[data-theme="day"][data-gem="rubellite"]{--gem-accent:#be185d;--gem-strong:#be185d;--gem-ink:#ffffff}
+html[data-gem="peridot"]{--gem-accent:#a3c614;--gem-strong:#84cc16;--gem-ink:#162004}
+html[data-theme="day"][data-gem="peridot"]{--gem-accent:#4d7c0f;--gem-strong:#4d7c0f;--gem-ink:#ffffff}
+html[data-gem="tourmaline"]{--gem-accent:#0ea5a4;--gem-strong:#0f766e;--gem-ink:#ffffff}
+html[data-theme="day"][data-gem="tourmaline"]{--gem-accent:#0f766e;--gem-strong:#0f766e;--gem-ink:#ffffff}
+html[data-gem="diamond"]{--gem-accent:#dbeafe;--gem-strong:#93c5fd;--gem-ink:#0b1c33}
+html[data-theme="day"][data-gem="diamond"]{--gem-accent:#2563eb;--gem-strong:#2563eb;--gem-ink:#ffffff}

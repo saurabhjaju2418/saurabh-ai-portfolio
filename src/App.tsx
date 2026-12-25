@@ -49,6 +49,27 @@ const labNodes = [
  {name:'Result',Icon:Flag,detail:'A usable result is returned to the user with the relevant context.',tags:['Answer','Evidence','Next step']},
 ] as const;
 type Lang='en'|'hi'|'ar'; type Theme='dark'|'system'|'day';
+/* JAZZ-GEMS v1: same 14 glass gems as Jazz UI Kit; Signature = original lime. */
+const GEMS = [
+  {id:'signature',label:'Signature',color:'#c8ff3d'},
+  {id:'amber',label:'Amber',color:'#f59e0b'},
+  {id:'ruby',label:'Ruby',color:'#e11d48'},
+  {id:'emerald',label:'Emerald',color:'#10b981'},
+  {id:'sapphire',label:'Sapphire',color:'#3b82f6'},
+  {id:'amethyst',label:'Amethyst',color:'#a855f7'},
+  {id:'topaz',label:'Topaz',color:'#f97316'},
+  {id:'aquamarine',label:'Aquamarine',color:'#14b8a6'},
+  {id:'rose',label:'Rose Quartz',color:'#f472b6'},
+  {id:'onyx',label:'Onyx',color:'#e5e7eb'},
+  {id:'pearl',label:'Pearl',color:'#e7c98a'},
+  {id:'rubellite',label:'Rubellite',color:'#ec1c6e'},
+  {id:'peridot',label:'Peridot',color:'#a3c614'},
+  {id:'tourmaline',label:'Tourmaline',color:'#0ea5a4'},
+  {id:'diamond',label:'Diamond',color:'#dbeafe'},
+] as const;
+type GemId = (typeof GEMS)[number]['id'];
+const gemLabels:Record<Lang,string>={en:'Glass gem accent',hi:'ग्लास जेम एक्सेंट',ar:'لون الجوهرة الزجاجية'};
+
 const roles=['AI Agents','Java','Spring Boot','MCP','GenAI','Microservices'];
 const copy:Record<Lang,{eyebrow:string;h1a:string;h1b:string;h1c:string;hero:string;work:string;lab:string;dir:'ltr'|'rtl'}>={
 en:{eyebrow:'SENIOR SOFTWARE ENGINEER · DUBAI',h1a:'Building ',h1b:'intelligent systems',h1c:'with production-grade engineering.',hero:'Dubai-based Senior Software Engineer with 10+ years in enterprise engineering, evolving into AI Engineering — software engineering, cloud, automation, GenAI and agentic systems.',work:'View my work',lab:'Enter the AI lab',dir:'ltr'},
@@ -65,14 +86,18 @@ function Proof(){const yrs=useCountUp(10);const apps=useCountUp(2);const lc=useC
 function Ticker(){const items=['JAVA','SPRING BOOT','AI AGENTS','MCP','GENAI','RAG','KUBERNETES','MICROSERVICES','DUBAI','CODEWITHJAZZ'];const row=[...items,...items];return <div className="ticker" aria-hidden="true"><div className="ticker-track">{row.map((x,i)=><span key={i}>{x} ✦</span>)}</div></div>}
 function ScrollProgress(){const [w,setW]=useState(0);useEffect(()=>{const f=()=>{const h=document.documentElement;setW(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)};f();addEventListener('scroll',f,{passive:true});return()=>removeEventListener('scroll',f)},[]);return <div className="scroll-progress" style={{width:`${w}%`}} aria-hidden="true"/>}
 
-function ParticleHero({theme}:{theme:Theme}){
+function ParticleHero({theme,gem}:{theme:Theme;gem:GemId}){
   const ref=useRef<HTMLCanvasElement>(null);
   useEffect(()=>{
     const canvas=ref.current; if(!canvas) return;
     const ctx=canvas.getContext('2d'); if(!ctx) return;
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const day=theme==='day'||(theme==='system'&&matchMedia('(prefers-color-scheme: light)').matches);
-    const colors=day?['106,143,0','217,95,0','70,90,40']:['200,255,61','255,121,0','245,245,242'];
+    const gemHex=GEMS.find(g=>g.id===gem)?.color??'#c8ff3d';
+    const gemRgb=[1,3,5].map(i=>parseInt(gemHex.slice(i,i+2),16)).join(',');
+    const colors=gem==='signature'
+      ?(day?['106,143,0','217,95,0','70,90,40']:['200,255,61','255,121,0','245,245,242'])
+      :[gemRgb,gemRgb,day?'70,90,40':'245,245,242'];
     let w=0,h=0,raf=0,running=true,visible=true;
     type P={x:number;y:number;sx:number;sy:number;vx:number;vy:number;r:number;c:string};
     let pts:P[]=[];
@@ -128,7 +153,7 @@ function ParticleHero({theme}:{theme:Theme}){
     document.addEventListener('pointerleave',onLeave);
     document.addEventListener('visibilitychange',onVis);
     return ()=>{running=false;cancelAnimationFrame(raf);io.disconnect();ro.disconnect();window.removeEventListener('pointermove',onMove);document.removeEventListener('pointerleave',onLeave);document.removeEventListener('visibilitychange',onVis);};
-  },[theme]);
+  },[theme,gem]);
   return <canvas ref={ref} className="particle-hero" aria-hidden="true"/>;
 }
 
@@ -325,13 +350,15 @@ function App(){
   const [activeNode,setActiveNode]=useState('Agent');
   const [lang,setLang]=useState<Lang>(()=> (localStorage.getItem('sj-lang') as Lang)||'en');
   const [theme,setTheme]=useState<Theme>(()=> (localStorage.getItem('sj-theme') as Theme)||'dark');
+  const [gem,setGem]=useState<GemId>(()=>{const v=localStorage.getItem('sj-gem');return GEMS.some(g=>g.id===v)?(v as GemId):'signature'});
+  useEffect(()=>{localStorage.setItem('sj-gem',gem);document.documentElement.dataset.gem=gem},[gem]);
   useEffect(()=>{localStorage.setItem('sj-lang',lang);document.documentElement.lang=lang;document.documentElement.dir=copy[lang].dir},[lang]);
   useEffect(()=>{localStorage.setItem('sj-theme',theme);const day=theme==='day'||(theme==='system'&&matchMedia('(prefers-color-scheme: light)').matches);document.documentElement.dataset.theme=day?'day':'dark'},[theme]);
   const t=copy[lang];
   useEffect(()=>{if('scrollRestoration' in history)history.scrollRestoration='auto'},[]);
   const activeIndex=useMemo(()=>labNodes.findIndex(n=>n.name===activeNode),[activeNode]);const activeLab=labNodes[activeIndex]??labNodes[1];const ActiveLabIcon=activeLab.Icon;const h=headings[lang];
   return <div id="top"><ScrollProgress/><a className="skip-link" href="#main">Skip to content</a><Nav lang={lang}/><main id="main">
-    <section className="hero" onMouseMove={e=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--mx',`${e.clientX-r.left}px`);e.currentTarget.style.setProperty('--my',`${e.clientY-r.top}px`)}}><div className="hero-grid" aria-hidden="true"/><ParticleHero theme={theme}/><CursorReveal/><CursorTrail/><div className="hero-glow"/><div className="hero-spot" aria-hidden="true"/><div className="container hero-inner"><div className="hero-controls"><label className="lang-picker"><Languages size={18} strokeWidth={1.75} aria-hidden="true"/><select aria-label="Language / भाषा / اللغة" value={lang} onChange={e=>setLang(e.target.value as Lang)}><option value="en">English</option><option value="hi">हिंदी</option><option value="ar">العربية</option></select></label><div className="theme-switch" role="group" aria-label="Theme">{(['dark','system','day'] as Theme[]).map(x=><button key={x} aria-pressed={theme===x} className={theme===x?'sel':''} onClick={()=>setTheme(x)}>{x==='dark'?<Moon size={16} strokeWidth={1.75} aria-hidden="true"/>:x==='system'?<Monitor size={16} strokeWidth={1.75} aria-hidden="true"/>:<Sun size={16} strokeWidth={1.75} aria-hidden="true"/>}{theme===x?'✓ ':''}{x==='dark'?'Dark':x==='system'?'System':'Day'}</button>)}</div></div><p className="eyebrow">{t.eyebrow}</p><h1 className="trail-name">{lang==='hi'?'सौरभ':lang==='ar'?'سوراب':'SAURABH'}<br/>{lang==='hi'?'जाजू':lang==='ar'?'جاجو':'JAJU'}</h1><p className="hero-tagline">{t.h1a}{t.h1b} {t.h1c}</p><p className="hero-role">I build with <RotatingRole/></p><p className="hero-copy">{t.hero}</p><div className="hero-actions"><a className="button primary" href="#work">{t.work} <ArrowDownRight size={18}/></a><a className="button ghost" href="#lab">{t.lab}</a></div><Proof/><TrailStatic/><div className="hero-meta"><span>JAVA / CLOUD / AI / AGENTS</span><span>01 — ENGINEERING × INTELLIGENCE</span></div></div><div className="hero-scroll" aria-hidden="true"><span/>SCROLL TO EXPLORE</div></section><Ticker/>
+    <section className="hero" onMouseMove={e=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--mx',`${e.clientX-r.left}px`);e.currentTarget.style.setProperty('--my',`${e.clientY-r.top}px`)}}><div className="hero-grid" aria-hidden="true"/><ParticleHero theme={theme} gem={gem}/><CursorReveal/><CursorTrail/><div className="hero-glow"/><div className="hero-spot" aria-hidden="true"/><div className="container hero-inner"><div className="hero-controls"><label className="lang-picker"><Languages size={18} strokeWidth={1.75} aria-hidden="true"/><select aria-label="Language / भाषा / اللغة" value={lang} onChange={e=>setLang(e.target.value as Lang)}><option value="en">English</option><option value="hi">हिंदी</option><option value="ar">العربية</option></select></label><div className="theme-switch" role="group" aria-label="Theme">{(['dark','system','day'] as Theme[]).map(x=><button key={x} aria-pressed={theme===x} className={theme===x?'sel':''} onClick={()=>setTheme(x)}>{x==='dark'?<Moon size={16} strokeWidth={1.75} aria-hidden="true"/>:x==='system'?<Monitor size={16} strokeWidth={1.75} aria-hidden="true"/>:<Sun size={16} strokeWidth={1.75} aria-hidden="true"/>}{theme===x?'✓ ':''}{x==='dark'?'Dark':x==='system'?'System':'Day'}</button>)}</div><div className="gem-wrap"><span id="gem-label">{gemLabels[lang]}</span><div className="gem-picker" role="group" aria-labelledby="gem-label">{GEMS.map(g=><button key={g.id} type="button" className="gem-btn" aria-pressed={gem===g.id} aria-label={`Gem accent: ${g.label}`} title={`Glass gem: ${g.label}`} onClick={()=>setGem(g.id)}><span className="gem-dot" aria-hidden="true" style={{'--gem-c':g.color} as React.CSSProperties}/>{g.label}<span className="gem-check" aria-hidden="true">✓</span></button>)}</div></div></div><p className="eyebrow">{t.eyebrow}</p><h1 className="trail-name">{lang==='hi'?'सौरभ':lang==='ar'?'سوراب':'SAURABH'}<br/>{lang==='hi'?'जाजू':lang==='ar'?'جاجو':'JAJU'}</h1><p className="hero-tagline">{t.h1a}{t.h1b} {t.h1c}</p><p className="hero-role">I build with <RotatingRole/></p><p className="hero-copy">{t.hero}</p><div className="hero-actions"><a className="button primary" href="#work">{t.work} <ArrowDownRight size={18}/></a><a className="button ghost" href="#lab">{t.lab}</a></div><Proof/><TrailStatic/><div className="hero-meta"><span>JAVA / CLOUD / AI / AGENTS</span><span>01 — ENGINEERING × INTELLIGENCE</span></div></div><div className="hero-scroll" aria-hidden="true"><span/>SCROLL TO EXPLORE</div></section><Ticker/>
     <Section id="about" kicker={h.about[0]} number="01" title={h.about[1]}><p className="lead">A production engineering foundation is the starting point for AI engineering: APIs, distributed systems, cloud delivery, automation and the discipline to make intelligent systems observable, testable and reliable.</p><div className="focus-grid">{[['Software Engineering','Java · Spring Boot · Microservices · APIs',Code2],['Cloud & DevOps','Docker · Kubernetes · CI/CD · Cloud',Cloud],['AI Engineering','GenAI · LLMs · RAG · Agentic AI',Bot],['Intelligent Systems','Automation · Evaluation · Developer tooling',Network]].map(([title,text,Icon])=><article className="focus-card" key={title as string}><IconTile Icon={Icon as typeof Code2}/><h3>{title as string}</h3><p>{text as string}</p></article>)}</div><div className="evolution"><div className="evolution-line"/>{timeline.map(([n,title,text,Icon])=><div className="evolution-item lit" key={n}><IconTile Icon={Icon} size={24}/><span>{n}</span><div><b>{title}</b><small>{text}</small></div></div>)}</div></Section>
     <Section id="lab" kicker={h.lab[0]} number="02" title={h.lab[1]}><div className="lab-card"><div className="lab-orbit orbit-one"/><div className="lab-orbit orbit-two"/><div className="lab-progress" aria-hidden="true"><span style={{width:`${(activeIndex/(labNodes.length-1))*100}%`}}/></div><p className="lab-progress-label">Step {activeIndex+1} of {labNodes.length} · tap a node to inspect it</p><div className="lab-flow">{labNodes.map((node,i)=>{const NodeIcon=node.Icon;return <div key={node.name} className="flow-unit"><button className={`lab-node ${activeNode===node.name?'active':''} ${i<activeIndex?'done':''}`} onClick={()=>setActiveNode(node.name)} aria-pressed={activeNode===node.name} aria-label={`Inspect ${node.name} node`}><span className="lab-node-icon"><NodeIcon size={20} strokeWidth={1.75} aria-hidden="true"/></span><span className="lab-node-text"><small>{String(i+1).padStart(2,'0')}</small>{node.name}</span>{activeNode===node.name&&<Check size={14} aria-hidden="true" className="lab-check"/>}</button>{i<labNodes.length-1&&<div className={`flow-line ${i<activeIndex?'active':''}`} aria-hidden="true"><i/></div>}</div>})}</div><div className="lab-detail" key={activeNode}><IconTile Icon={ActiveLabIcon} size={28}/><div><span>ACTIVE NODE / {activeNode.toUpperCase()}</span><p>{activeLab.detail}</p><div className="chip-list lab-tags">{activeLab.tags.map(tag=><span key={tag}>{tag}</span>)}</div></div></div></div></Section>
     <Section id="capabilities" kicker={h.capabilities[0]} number="03" title={h.capabilities[1]}><div className="capability-grid">{capabilities.map(([title,text,Icon,flow,tags],i)=><article className="capability" key={title}><div className="cap-top"><IconTile Icon={Icon}/><span>AI / {String(i+1).padStart(2,'0')}</span></div><h3>{title}</h3><p>{text}</p><MiniFlow steps={flow}/><div className="chip-list cap-tags">{tags.map(tag=><span key={tag}>{tag}</span>)}</div></article>)}</div></Section>
