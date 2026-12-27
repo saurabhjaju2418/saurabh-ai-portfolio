@@ -379,12 +379,84 @@ html[data-theme="day"] .brand .brand-mark,html[data-theme="day"] .footer .brand-
 .lab-progress{width:min(760px,100%)}
 main .icon-tile{color:var(--accent)}
 
+/* 10/10 reviewer pass (2026-12-20, local only): hero photo, readable type
+   floor, Day-theme contrast, focus/aria polish. New work is neutral solid
+   surfaces, one accent, no decorative gradients/glows, no looping motion. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:root{--muted:#a9aca6}
+html[data-theme="day"]{--muted:#3f443c}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(290px,.88fr);gap:52px;align-items:center}
+.hero-copy-col{min-width:0}
+.hero h1.trail-name{font-size:clamp(58px,7vw,102px)}
+.hero-photo{margin:0;position:relative;border:1px solid var(--line);border-radius:190px 190px 22px 22px;
+  background:#101208;overflow:hidden;min-height:560px;display:flex;align-items:flex-end;justify-content:center}
+.hero-photo img{width:100%;height:560px;object-fit:contain;object-position:bottom center;display:block}
+.hero-photo figcaption{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;gap:10px;
+  background:#f4f5f8;color:#111827;border:1px solid #d8dce3;border-radius:999px;padding:11px 16px;
+  font-size:13px;font-weight:800;justify-content:center}
+[dir="rtl"] .hero-layout{direction:rtl}
+.poster-line{max-width:9ch}
+html[data-theme="day"] .hero-photo{background:#fff;border-color:rgba(0,0,0,.14)}
+/* Day primary button: white text on dark-green accent (was near-black, ~3:1) */
+html[data-theme="day"] .button.primary{color:#fff}
+html[data-theme="day"] .skip-link{color:#fff}
+html[data-theme="day"] .status-dot{background:#4f7300;box-shadow:0 0 0 4px rgba(79,115,0,.16)}
+html[data-theme="day"] .hero-photo figcaption{background:#fff}
+/* Type floor: nothing meaningful below 11px */
+.nav-links{font-size:12px;gap:20px}
+.eyebrow,.kicker{font-size:12px}
+.hero-meta,.footer{font-size:11px}
+.chip-list span,.cap-tags span,.lab-tags span{font-size:11px;padding:7px 10px}
+.cap-top span,.evolution-item span,.timeline span,.poster span,.lab-node-text small{font-size:11px}
+.evolution-item small,.timeline small,.contact-links small,.trail-card small,.trail-static small{font-size:12px}
+.project-tag{font-size:11px!important}
+.project-toggle,.copy-email,.button{font-size:13px}
+.focus-card p,.capability p,.work-list p,.build-log p,.lab-detail p{font-size:14px}
+.muted{font-size:13px;color:var(--muted)}
+.gallery-tag{font-size:11px}
+.mini-step{font-size:11px}
+/* Focus + target polish */
+select:focus-visible,a.gallery-card:focus-visible,.gallery-viewport:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.hero-controls select{min-width:132px}
+.copy-email{min-height:64px;border-radius:16px}
+@media(max-width:1050px){.nav-links{gap:14px;font-size:11.5px}.hero-layout{gap:34px}}
+@media(max-width:900px){
+  .hero-layout{grid-template-columns:1fr;gap:30px}
+  .hero-photo{min-height:0;max-width:430px;width:100%;margin-inline:auto}
+  .hero-photo img{height:400px}
+  .hero-inner{padding-top:104px;padding-bottom:56px}
+}
+@media(max-width:520px){
+  .hero-photo img{height:340px}
+  .trail-static{grid-template-columns:1fr 1fr}
+  .trail-static a{min-height:64px;padding:10px}
+  .hero-actions .button{width:100%}
+  .contact-links>*{width:100%}
+  .copy-email{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.hero-photo img{transition:none}}
+/* RTL: flex already mirrors; the older row-reverse double-reversed and
+   clipped the primary CTA label in Arabic. */
+[dir="rtl"] .hero-actions,[dir="rtl"] .hero-controls{flex-direction:row}
+.button{white-space:nowrap}
+@media(max-width:520px){.button{white-space:normal;text-align:center}}
+
+/* Real live-app screenshots in Work (2026-12-20, local only): reserved
+   aspect ratio (no layout shift), neutral border, no gradients/glows. */
+.project-shot{grid-column:1/-1;margin:0 0 8px;width:min(760px,100%)}
+.project-shot img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;object-position:top center;
+  border:1px solid var(--line);border-radius:12px;background:#101208}
+.project-shot figcaption{padding:8px 2px 0;font-size:12px;color:var(--muted)}
+html[data-theme="day"] .project-shot img{border-color:rgba(0,0,0,.16);background:#f4f5f8}
+@media(max-width:520px){.project-shot{margin-bottom:4px}}
+
 /* Plain-English project flow summary (non-techy readers) */
 .plain-flow{max-width:720px;margin:4px 0 16px;padding:14px 16px;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:10px;background:rgba(200,255,61,.04)}
 .plain-flow p{margin:0 0 8px;font-size:14px}
 .plain-flow .plain-title{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .plain-flow ol{margin:0 0 8px;padding-left:20px;font-size:14px;line-height:1.55}
 html[data-theme="day"] .plain-flow{background:#f4f5f8}
+
 /* JAZZ-GEMS v1 — glass gem accent selector (same 14 gems as Jazz UI Kit).
    One gem at a time; Dark/Day/System stays separate. Accent only:
    artwork/photo colours are never recoloured. */
