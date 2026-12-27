@@ -65,7 +65,7 @@ test.describe('portfolio quality gates', () => {
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('h2')).toHaveCount(10);
     await expect(page.locator('a[href^="mailto:"]')).toHaveCount(1);
-    await expect(page.locator('a[target="_blank"][rel="noreferrer"]')).toHaveCount(11);
+    await expect(page.locator('a[target="_blank"][rel="noreferrer"]')).toHaveCount(23);
     // QA pass: skip link, pressed state, live-evidence links (no dead repos)
     await expect(page.getByRole('link', { name: 'Skip to content' })).toHaveCount(1);
     await expect(page.getByRole('button', { name: /Inspect Agent node/i })).toHaveAttribute('aria-pressed', 'true');
@@ -102,6 +102,6 @@ test('eye-catchy sections: diagrams, lab progress, i18n headings, day theme', as
   await expect(page.getByText('Step 7 of 8')).toBeVisible();
   await page.getByLabel(/Language/).selectOption('hi');
   await expect(page.getByRole('heading', { name: /सिस्टम, सिर्फ़ नारे नहीं/ })).toBeVisible();
-  await page.getByRole('button', { name: /Day/ }).click();
+  await page.getByRole('button', { name: /दिन/ }).click(); // theme labels translate with body copy
   await expect(page.locator('html[data-theme="day"]')).toHaveCount(1);
 });
