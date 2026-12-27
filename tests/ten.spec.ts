@@ -13,6 +13,9 @@ test('10/10 pass: hero photo, résumé, OG png', async ({ page }) => {
   expect(href!.length).toBeGreaterThan(10000);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og\.png$/);
   await expect(page.locator('meta[property="og:image:alt"]')).toHaveCount(1);
+  await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', /7 live products/);
+  await expect(page.locator('meta[name="twitter:image:alt"]')).toHaveAttribute('content', /7 live products/);
+  await expect(page.locator('.hero-proof')).toHaveAttribute('aria-label', /7 live products/);
   const og = await page.request.get('/og.png');
   expect(og.ok()).toBeTruthy();
 });
